@@ -1267,11 +1267,13 @@
   })();
 
   // ---- kalkulačka v prohlížeči: stejný kód jako v ESP32-S3, přeložený do WebAssembly ----
+  // Skrytá hra (7× ťuknout na Verzi v Nastavení, nebo napsat "doom") je i tady Doom: samostatný
+  // program demo/doom.wasm se stejným enginem a ovládáním jako v kalkulačce, WAD z firmware/doom/.
   (function () {
     var dev = document.getElementById("demo");
     if (!dev || !window.WebAssembly || !window.IntersectionObserver || !window.Proxy) return;
     var topC = document.getElementById("demo-top"), kbC = document.getElementById("demo-kb");
-    var bar = document.getElementById("demo-bar");
+    var bar = document.getElementById("demo-bar"), hint = bar.querySelector(".demo-hint"), hintCalc = hint.innerHTML;
     var topX = topC.getContext("2d"), kbX = kbC.getContext("2d");
     var topImg = topX.createImageData(320, 240), kbImg = kbX.createImageData(320, 240);
     // barvy displeje RGB565 -> RGBA
@@ -1296,6 +1298,210 @@
     };
     var imports = { wasi_snapshot_preview1: new Proxy(wasi, { get: function (t, k) { return t[k] || function () { return 52; }; } }) };
 
+  // Doom ve WebAssembly: soubory (nastavení a uložené hry v /sav/) jen v paměti, uložené v prohlížeči.
+  // mod = přeložený doom.wasm, wad = doom1.wad (Uint8Array), store = {load, save, remove},
+  // onFrame(ms) = v doom_top() je nový snímek. Vrací {ex, mem} nebo vyhodí chybu.
+  function createDoom(mod, wad, store, onFrame) {
+    var E = { BADF: 8, EXIST: 20, ISDIR: 31, NOENT: 44, NOSYS: 52, SPIPE: 70 };
+    var inst = null, files = store.load(), dirs = { "": true, "sav": true }, fds = {}, nextFd = 4, out = "";
+    function mem() { return inst.exports.memory; }
+    function dv() { return new DataView(mem().buffer); }
+    function str(p, n) { return new TextDecoder().decode(new Uint8Array(mem().buffer, p, n)); }
+    function norm(base, p) {
+      var parts = (p.charAt(0) === "/" ? p : base + "/" + p).split("/"), r = [];
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i] === "" || parts[i] === ".") continue;
+        if (parts[i] === "..") r.pop(); else r.push(parts[i]);
+      }
+      return r.join("/");
+    }
+    function at(fd, p, n) {
+      var base = fd === 3 ? "" : (fds[fd] && fds[fd].dir ? fds[fd].path : null);
+      return base === null ? null : norm(base, str(p, n));
+    }
+    function persist(path) { try { store.save(path, files[path]); } catch (e) {} }
+    function forget(path) { try { store.remove(path); } catch (e) {} }
+    var wasi = {
+      fd_prestat_get: function (fd, p) {
+        if (fd !== 3) return E.BADF;
+        var d = dv();
+        d.setUint8(p, 0);
+        d.setUint32(p + 4, 1, true);
+        return 0;
+      },
+      fd_prestat_dir_name: function (fd, p, n) {
+        if (fd !== 3) return E.BADF;
+        new Uint8Array(mem().buffer, p, n)[0] = 47; // "/"
+        return 0;
+      },
+      fd_fdstat_get: function (fd, p) {
+        var f = fds[fd], d = dv();
+        if (fd > 3 && !f) return E.BADF;
+        for (var i = 0; i < 24; i++) d.setUint8(p + i, 0);
+        d.setUint8(p, fd < 3 ? 2 : (fd === 3 || f.dir) ? 3 : 4);
+        d.setUint16(p + 2, f && f.append ? 1 : 0, true);
+        var all = BigInt.asUintN(64, BigInt(-1));
+        d.setBigUint64(p + 8, all, true);
+        d.setBigUint64(p + 16, all, true);
+        return 0;
+      },
+      fd_fdstat_set_flags: function () { return 0; },
+      path_open: function (dirfd, dirflags, p, n, oflags, rb, ri, fdflags, outp) {
+        var path = at(dirfd, p, n);
+        if (path === null) return E.BADF;
+        var isDir = !!dirs[path];
+        if (oflags & 2) { // O_DIRECTORY
+          if (!isDir) return E.NOENT;
+          fds[nextFd] = { dir: true, path: path };
+        } else {
+          if (isDir) return E.ISDIR;
+          var exists = Object.prototype.hasOwnProperty.call(files, path);
+          if (!exists && !(oflags & 1)) return E.NOENT;
+          if (exists && (oflags & 1) && (oflags & 4)) return E.EXIST;
+          var keep = exists && !(oflags & 8);
+          var data = keep ? files[path].slice() : new Uint8Array(0);
+          fds[nextFd] = { path: path, data: data, size: data.length, pos: 0, append: !!(fdflags & 1), dirty: !keep };
+        }
+        dv().setUint32(outp, nextFd, true);
+        nextFd++;
+        return 0;
+      },
+      fd_read: function (fd, iovs, cnt, nread) {
+        var f = fds[fd], d = dv(), total = 0;
+        if (fd === 0) { d.setUint32(nread, 0, true); return 0; }
+        if (!f || f.dir) return E.BADF;
+        for (var i = 0; i < cnt; i++) {
+          var ptr = d.getUint32(iovs + 8 * i, true), len = d.getUint32(iovs + 8 * i + 4, true);
+          var k = Math.max(0, Math.min(len, f.size - f.pos));
+          new Uint8Array(mem().buffer, ptr, k).set(f.data.subarray(f.pos, f.pos + k));
+          f.pos += k;
+          total += k;
+          if (k < len) break;
+        }
+        d.setUint32(nread, total, true);
+        return 0;
+      },
+      fd_write: function (fd, iovs, cnt, nw) {
+        var d = dv(), total = 0, f = fds[fd];
+        if (fd > 2 && (!f || f.dir)) return E.BADF;
+        for (var i = 0; i < cnt; i++) {
+          var ptr = d.getUint32(iovs + 8 * i, true), len = d.getUint32(iovs + 8 * i + 4, true);
+          var src = new Uint8Array(mem().buffer, ptr, len);
+          if (fd <= 2) {
+            out += new TextDecoder().decode(src);
+            var nl;
+            while ((nl = out.indexOf("\n")) >= 0) { if (nl > 0) console.log("Doom: " + out.slice(0, nl)); out = out.slice(nl + 1); }
+          } else {
+            if (f.append) f.pos = f.size;
+            var end = f.pos + len;
+            if (end > f.data.length) {
+              var bigger = new Uint8Array(Math.max(end, f.data.length * 2, 4096));
+              bigger.set(f.data.subarray(0, f.size));
+              f.data = bigger;
+            }
+            f.data.set(src, f.pos);
+            f.pos = end;
+            if (end > f.size) f.size = end;
+            f.dirty = true;
+          }
+          total += len;
+        }
+        d.setUint32(nw, total, true);
+        return 0;
+      },
+      fd_seek: function (fd, off, whence, outp) {
+        var f = fds[fd];
+        if (!f || f.dir) return fd <= 2 ? E.SPIPE : E.BADF;
+        var base = whence === 0 ? 0 : whence === 1 ? f.pos : f.size, pos = base + Number(off);
+        if (pos < 0) return 28;
+        f.pos = pos;
+        dv().setBigUint64(outp, BigInt(pos), true);
+        return 0;
+      },
+      fd_close: function (fd) {
+        var f = fds[fd];
+        if (!f) return fd <= 3 ? 0 : E.BADF;
+        delete fds[fd];
+        if (!f.dir && f.dirty) { files[f.path] = f.data.slice(0, f.size); persist(f.path); }
+        return 0;
+      },
+      path_create_directory: function (fd, p, n) {
+        var path = at(fd, p, n);
+        if (path === null) return E.BADF;
+        if (dirs[path]) return E.EXIST;
+        dirs[path] = true;
+        return 0;
+      },
+      path_remove_directory: function (fd, p, n) {
+        var path = at(fd, p, n);
+        if (path === null || !dirs[path]) return E.NOENT;
+        delete dirs[path];
+        return 0;
+      },
+      path_unlink_file: function (fd, p, n) {
+        var path = at(fd, p, n);
+        if (path === null || !Object.prototype.hasOwnProperty.call(files, path)) return E.NOENT;
+        delete files[path];
+        forget(path);
+        return 0;
+      },
+      path_rename: function (fd, p, n, fd2, p2, n2) {
+        var a = at(fd, p, n), b = at(fd2, p2, n2);
+        if (a === null || b === null || !Object.prototype.hasOwnProperty.call(files, a)) return E.NOENT;
+        files[b] = files[a];
+        delete files[a];
+        persist(b);
+        forget(a);
+        return 0;
+      },
+      proc_exit: function (c) { throw { doomExit: c ? 1 : 0 }; }
+    };
+    var imports = {
+      wasi_snapshot_preview1: new Proxy(wasi, { get: function (t, k) { return t[k] || function () { return E.NOSYS; }; } }),
+      env: {
+        doom_present: function (ms) { onFrame(ms); },
+        doom_exit: function (kind) { throw { doomExit: kind }; }
+      }
+    };
+    return WebAssembly.instantiate(mod, imports).then(function (i) {
+      inst = i;
+      var ex = i.exports;
+      if (ex._initialize) ex._initialize();
+      var ptr = ex.doom_wad(wad.length);
+      if (!ptr) throw new Error("Doom: málo paměti na WAD");
+      new Uint8Array(ex.memory.buffer, ptr, wad.length).set(wad);
+      if (!ex.doom_prepare()) throw new Error("Doom: vadný doom1.wad");
+      return { ex: ex, mem: ex.memory };
+    });
+  }
+
+    // uložené hry Doomu (/sav/save/…) zůstanou v prohlížeči
+    var SAVE = "caltucalor-doom:";
+    function b64(u8) {
+      var s = "";
+      for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+      return btoa(s);
+    }
+    function unb64(t) {
+      var s = atob(t), u8 = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i);
+      return u8;
+    }
+    var doomStore = {
+      load: function () {
+        var r = {};
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf(SAVE) === 0) r[k.slice(SAVE.length)] = unb64(localStorage.getItem(k));
+          }
+        } catch (e) {}
+        return r;
+      },
+      save: function (p, d) { localStorage.setItem(SAVE + p, b64(d)); },
+      remove: function (p) { localStorage.removeItem(SAVE + p); }
+    };
+
     function start() {
       return WebAssembly.instantiate(mod, imports).then(function (inst) {
         ex = inst.exports;
@@ -1306,20 +1512,126 @@
         acc = 0;
       });
     }
-    function blit(ctx, img, ptr) {
-      var src = new Uint16Array(mem.buffer, ptr, 76800), dst = new Uint32Array(img.data.buffer);
+    function blit(ctx, img, buffer, ptr) {
+      var src = new Uint16Array(buffer, ptr, 76800), dst = new Uint32Array(img.data.buffer);
       for (var i = 0; i < 76800; i++) dst[i] = lut[src[i]];
       ctx.putImageData(img, 0, 0);
     }
+
+    // ---- Doom ----
+    // doom = běžící hra: ex/mem (doom.wasm), target = kam mají dojít hodiny Doomu (ms), frames = hotové
+    // snímky s časem (přehrají se postupně), slots = prsty na klávesnici, leave = kdy se vrátit do kalkulačky
+    var doomMod = null, doomWad = null, doom = null, doomGen = 0, doomKeys = {};
+    function doomFiles() {
+      if (doomMod && doomWad) return Promise.resolve();
+      return Promise.all([
+        fetch("demo/doom.wasm").then(function (r) { if (!r.ok) throw new Error("doom.wasm " + r.status); return r.arrayBuffer(); })
+          .then(WebAssembly.compile),
+        fetch("firmware/doom/doom1.wad").then(function (r) { if (!r.ok) throw new Error("doom1.wad " + r.status); return r.arrayBuffer(); })
+      ]).then(function (a) { doomMod = a[0]; doomWad = new Uint8Array(a[1]); });
+    }
+    function launchDoom() {
+      if (doom) return;
+      var gen = ++doomGen, t0 = performance.now();
+      doomFiles().then(function () {
+        // (nápis "Doom se spouští…" v kalkulačce chvíli nechat, jako v kalkulačce před restartem)
+        return new Promise(function (ok) { setTimeout(ok, Math.max(0, 900 - (performance.now() - t0))); });
+      }).then(function () {
+        if (gen !== doomGen) return;
+        var d = { ex: null, mem: null, target: 0, frames: [], kv: -1, started: false, leave: 0, slots: [null, null, null, null] };
+        return createDoom(doomMod, doomWad, doomStore, function (ms) {
+          // snímek z doom_top() do obrázku s časem (Doom jich při přechodu nakreslí víc najednou)
+          var img = topX.createImageData(320, 240), src = new Uint16Array(d.mem.buffer, d.ex.doom_top(), 76800);
+          var dst = new Uint32Array(img.data.buffer);
+          for (var i = 0; i < 76800; i++) dst[i] = lut[src[i]];
+          d.frames.push({ t: ms, img: img });
+          if (d.frames.length > 120) d.frames.shift();
+        }).then(function (o) {
+          if (gen !== doomGen) return;
+          d.ex = o.ex;
+          d.mem = o.mem;
+          doom = d;
+          down = false;
+          hint.innerHTML = "Doom · zpátky = podrž ikonu kalkulačky<span class=\"pc\"> · šipky, Ctrl střílí, mezerník otevírá</span>";
+          topX.fillStyle = "#000";
+          topX.fillRect(0, 0, 320, 240);
+          blit(kbX, kbImg, d.mem.buffer, d.ex.doom_kb()); // "NACITAM…"
+          setTimeout(function () {
+            if (doom !== d) return;
+            if (doomCall(function () { d.ex.doom_start(); })) {
+              d.started = true;
+              d.target = d.ex.doom_now();
+            }
+          }, 30);
+        });
+      }).catch(function (e) {
+        if (gen !== doomGen) return;
+        // bez Doomu zůstává had – jako v kalkulačce, která Doom nemá
+        console.warn("Doom se nespustil:", e);
+        token("!had");
+      });
+    }
+    // volání do Doomu: konec hry (doom_exit) i chyba vyhodí výjimku, instance se pak zahodí
+    function doomCall(fn) {
+      var d = doom;
+      try { fn(); return true; } catch (e) {
+        if (doom !== d) return false;
+        var kind = e && typeof e.doomExit === "number" ? e.doomExit : 2;
+        if (kind === 2) console.error("Doom spadl:", e);
+        d.started = false;
+        blit(kbX, kbImg, d.mem.buffer, d.ex.doom_kb()); // "ZPET DO KALKULACKY…" / "CHYBA DOOMU"
+        d.leave = performance.now() + (kind === 0 ? 400 : 5000);
+        return false;
+      }
+    }
+    function leaveDoom() {
+      doom = null;
+      doomGen++;
+      doomKeys = {};
+      hint.innerHTML = hintCalc;
+      tv = kv = -1;
+      acc = 0;
+      // (v kalkulačce mezitím stál čas – ať zmizí nápis "Doom se spouští…")
+      for (var i = 0; i < 3; i++) ex.demo_step(1000);
+    }
+    function doomStep(dt) {
+      var d = doom;
+      if (d.leave) { if (performance.now() >= d.leave) leaveDoom(); return; }
+      if (!d.started) return;
+      d.target += Math.min(dt, 100);
+      var n = 0;
+      if (!doomCall(function () {
+        while (d.ex.doom_now() <= d.target && n < 8) { d.ex.doom_tick(); n++; }
+      })) return;
+      if (n > 0) {
+        // velmi krátké ťuknutí: prst se pustí až po kroku hry (jinak by ho hra neviděla)
+        for (var i = 0; i < 4; i++) {
+          var s = d.slots[i];
+          if (s) { s.ticked = true; if (s.up) { d.ex.doom_touch(i, 0, s.x, s.y); d.slots[i] = null; } }
+        }
+      }
+      if (d.ex.doom_now() < d.target - 250) d.target = d.ex.doom_now(); // (počítač nestíhá – nedohánět)
+      var show = null;
+      while (d.frames.length && d.frames[0].t <= d.target + 20) show = d.frames.shift();
+      if (show) topX.putImageData(show.img, 0, 0);
+      var k = d.ex.doom_kb_version();
+      if (k !== d.kv) { d.kv = k; blit(kbX, kbImg, d.mem.buffer, d.ex.doom_kb()); }
+    }
+
     function frame(now) {
       if (running && onScreen && !document.hidden) {
-        acc += Math.min(100, now - last);
-        var ms = Math.floor(acc / 4) * 4;
-        acc -= ms;
-        if (ms > 0) { ex.demo_step(ms); steppedSinceDown = true; }
-        var t = ex.demo_top_version(), k = ex.demo_kb_version();
-        if (t !== tv) { tv = t; blit(topX, topImg, ex.demo_top()); }
-        if (k !== kv) { kv = k; blit(kbX, kbImg, ex.demo_kb()); }
+        if (doom) {
+          doomStep(now - last);
+        } else {
+          acc += Math.min(100, now - last);
+          var ms = Math.floor(acc / 4) * 4;
+          acc -= ms;
+          if (ms > 0) { ex.demo_step(ms); steppedSinceDown = true; }
+          var t = ex.demo_top_version(), k = ex.demo_kb_version();
+          if (t !== tv) { tv = t; blit(topX, topImg, mem.buffer, ex.demo_top()); }
+          if (k !== kv) { kv = k; blit(kbX, kbImg, mem.buffer, ex.demo_kb()); }
+          if (ex.demo_doom && ex.demo_doom()) launchDoom();
+        }
       }
       last = now;
       requestAnimationFrame(frame);
@@ -1343,28 +1655,55 @@
       if (onScreen && !loading) load();
     }).observe(dev);
 
-    // ťuknutí na dotykový displej (myš nebo prst)
+    // ťuknutí na dotykový displej (myš nebo prst; v Doomu až čtyři prsty najednou)
     function pos(e) {
       var rc = kbC.getBoundingClientRect();
       return [Math.max(0, Math.min(319, Math.floor((e.clientX - rc.left) / rc.width * 320))),
               Math.max(0, Math.min(239, Math.floor((e.clientY - rc.top) / rc.height * 240)))];
+    }
+    function doomSlot(id) {
+      for (var i = 0; i < 4; i++) if (doom.slots[i] && doom.slots[i].id === id && !doom.slots[i].up) return i;
+      return -1;
     }
     kbC.addEventListener("pointerdown", function (e) {
       if (!running) return;
       e.preventDefault();
       dev.focus({ preventScroll: true });
       try { kbC.setPointerCapture(e.pointerId); } catch (err) {}
+      var p = pos(e);
+      if (doom) {
+        if (!doom.started) return;
+        for (var i = 0; i < 4; i++) {
+          if (!doom.slots[i]) {
+            doom.slots[i] = { id: e.pointerId, x: p[0], y: p[1], ticked: false, up: false };
+            doom.ex.doom_touch(i, 1, p[0], p[1]);
+            return;
+          }
+        }
+        return;
+      }
       down = true;
       steppedSinceDown = false;
-      var p = pos(e);
       ex.demo_touch(1, p[0], p[1]);
     });
     kbC.addEventListener("pointermove", function (e) {
-      if (!down) return;
       var p = pos(e);
+      if (doom) {
+        var i = doom.started ? doomSlot(e.pointerId) : -1;
+        if (i >= 0) { doom.slots[i].x = p[0]; doom.slots[i].y = p[1]; doom.ex.doom_touch(i, 1, p[0], p[1]); }
+        return;
+      }
+      if (!down) return;
       ex.demo_touch(1, p[0], p[1]);
     });
     function up(e) {
+      if (doom) {
+        var i = doom.started ? doomSlot(e.pointerId) : -1;
+        if (i < 0) return;
+        var s = doom.slots[i];
+        if (s.ticked) { doom.ex.doom_touch(i, 0, s.x, s.y); doom.slots[i] = null; } else s.up = true;
+        return;
+      }
       if (!down) return;
       down = false;
       if (!steppedSinceDown) ex.demo_step(20); // (velmi krátké ťuknutí: klávesa se musí stihnout zmáčknout)
@@ -1373,21 +1712,63 @@
     }
     kbC.addEventListener("pointerup", up);
     kbC.addEventListener("pointercancel", up);
+    topC.addEventListener("pointerdown", function () { dev.focus({ preventScroll: true }); });
 
     // na počítači jde psát i na klávesnici (když je kalkulačka vybraná)
-    var KEYS = { Enter: "<enter>", Backspace: "<del>", Escape: "<ac>", Delete: "<ac>", ArrowLeft: "<left>", ArrowRight: "<right>" };
-    dev.addEventListener("keydown", function (e) {
-      if (!running || e.ctrlKey || e.metaKey || e.altKey) return;
-      var t = KEYS[e.key];
-      if (!t && e.key.length === 1 && /[0-9a-zA-Z+\-*\/^().,!%=<>]/.test(e.key)) t = e.key;
-      if (!t) return;
-      e.preventDefault();
+    function token(t) {
       var buf = new Uint8Array(mem.buffer, ex.demo_token_buf(), 64), s = new TextEncoder().encode(t);
       buf.fill(0);
       buf.set(s.subarray(0, 63));
       ex.demo_token();
+    }
+    var KEYS = { Enter: "<enter>", Backspace: "<del>", Escape: "<ac>", Delete: "<ac>", ArrowLeft: "<left>", ArrowRight: "<right>" };
+    // klávesy Doomu (doomkeys.h): šipky, Ctrl = střelba, mezerník = otevřít, Shift = běh, Alt = úkrok …
+    var DOOMKEYS = {
+      ArrowUp: 0xad, ArrowDown: 0xaf, ArrowLeft: 0xac, ArrowRight: 0xae, Control: 0xa3, " ": 0xa2,
+      Shift: 0xb6, Alt: 0xb8, ",": 0xa0, ".": 0xa1, Enter: 13, Escape: 27, Tab: 9, Backspace: 0x7f,
+      F2: 0xbc, F3: 0xbd, "-": 0x2d, "=": 0x3d, "]": 0x5d, Pause: 0xff
+    };
+    function doomKey(e) {
+      var k = DOOMKEYS[e.key];
+      if (!k && e.key.length === 1 && /[a-z0-9]/i.test(e.key)) k = e.key.toLowerCase().charCodeAt(0);
+      return k || 0;
+    }
+    dev.addEventListener("keydown", function (e) {
+      if (!running) return;
+      if (doom) {
+        var k = doomKey(e);
+        if (!k || e.metaKey) return;
+        e.preventDefault();
+        if (!doom.started || doomKeys[k]) return;
+        doomKeys[k] = true;
+        doom.ex.doom_key(1, k);
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = KEYS[e.key];
+      if (!t && e.key.length === 1 && /[0-9a-zA-Z+\-*\/^().,!%=<>]/.test(e.key)) t = e.key;
+      if (!t) return;
+      e.preventDefault();
+      token(t);
     });
-    document.getElementById("demo-reset").addEventListener("click", function () { if (mod) start(); });
+    dev.addEventListener("keyup", function (e) {
+      if (!doom) return;
+      var k = doomKey(e);
+      if (!k) return;
+      e.preventDefault();
+      if (doomKeys[k] && doom.started) doom.ex.doom_key(0, k);
+      delete doomKeys[k];
+    });
+    dev.addEventListener("blur", function () {
+      // (klávesa puštěná mimo stránku – v Doomu by se jinak třeba pořád běželo)
+      if (doom && doom.started) for (var k in doomKeys) doom.ex.doom_key(0, +k);
+      doomKeys = {};
+    });
+    document.getElementById("demo-reset").addEventListener("click", function () {
+      if (!mod) return;
+      if (doom) leaveDoom(); else doomGen++;
+      start();
+    });
     requestAnimationFrame(function (t) { last = t; requestAnimationFrame(frame); });
   })();
 </script>

@@ -64,6 +64,21 @@ Ověřené na PC (bez okna, virtuální čas, paměť zaplněná smetím – 0xF
 titulní obrazovka, menu, nová hra, chůze, běh, střelba dvěma prsty, úkrok, mapa, zbraň, uložení (asi 25 kB)
 a nahrání hry, konec přes menu, všech 9 levelů s 3 MB zóny, dema; WAD jen pro čtení.
 
+## Na webu (ukázka kalkulačky)
+
+V živé ukázce kalkulačky na [webu](https://wreze11.github.io/caltucalor/) je skrytá hra taky tenhle Doom –
+stejný engine i ovládání, přeložené do WebAssembly (`web/`, výsledek je na webu `demo/doom.wasm`):
+
+- `web/doomweb.cpp` – "deska" místo ESP32: oba displeje jako obrázky v paměti (320 × 240), až 4 prsty,
+  klávesnice počítače (šipky, Ctrl = střelba, mezerník = otevřít, Shift = běh, Alt = úkrok, Esc = menu).
+  Čas běží na přání: `platSleep` jen posune hodiny a stránka volá krok hry, dokud nedoženou skutečný čas;
+  snímky z jednoho kroku (roztékání obrazu při přechodu) si stránka přehraje postupně.
+- `web/build.sh` – překlad (clang 18 pro wasm32-wasi, bez výjimek). `d_main.c` jde v kopii s jednou
+  změnou: WebAssembly nepustí volání funkce přes ukazatel s jiným návratovým typem (`G_CheckDemoStatus`
+  v `I_AtExit`), na ESP32 je to jedno.
+- Soubory (uložené hry v `/sav/save/`) obslouží stránka (`index.html`, funkce `createDoom`) a uloží je
+  v prohlížeči (localStorage). WAD si stránka stáhne z `firmware/doom/doom1.wad` až při spuštění hry.
+
 ## Verze
 
 - **7.9** – tlačítko LEVEL: výběr levelu a obtížnosti (test na PC: scénář `LEVELS=1`, i 320 × 240).

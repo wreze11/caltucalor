@@ -13,6 +13,8 @@ Každá má svůj `manifest.json`. Starší verze 6.x jsou ve `firmware/<verze>/
 Návod (součástky, zapojení obou verzí, baterie, instalace, první spuštění) je v `caltucalor-navod.pdf`.
 Písmo [Inter](https://rsms.me/inter/) (SIL OFL 1.1) je ve složce `fonts`.
 Ve složce `demo` je kód kalkulačky přeložený do WebAssembly – živá ukázka nahoře na stránce.
+I v ukázce je skrytou hrou Doom: `demo/doom.wasm` (zdroj ve [`doom/web`](doom/web)), data hry si stránka
+stáhne až při spuštění; uložené hry zůstanou v prohlížeči.
 
 Ve složce [`doom`](doom) je zdrojový kód skryté hry **Doom** (PlatformIO projekt, engine
 [doomgeneric](https://github.com/ozkl/doomgeneric), GNU GPL v2) – i jako zip
