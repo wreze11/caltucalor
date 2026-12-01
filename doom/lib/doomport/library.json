@@ -1,0 +1,8 @@
+{
+  "name": "doomport",
+  "version": "0.0.0",
+  "description": "Doom v kalkulačce Caltucalor: WAD z paměti, ovládání na dotykovém displeji",
+  "license": "GPL-2.0-only",
+  "dependencies": [{ "name": "doomgeneric" }],
+  "build": { "includeDir": "." }
+}

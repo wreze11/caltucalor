@@ -1,0 +1,9 @@
+# Caltucalor s Doomem (XIAO ESP32S3, 8 MB flash) – stejná tabulka je v kalkulačce i v Doomu
+# app0 = kalkulačka, doom = Doom (spouští ho kalkulačka), wad = DOOM1.WAD, doomsav = uložené hry (LittleFS)
+# Name,   Type, SubType, Offset,   Size
+nvs,      data, nvs,     0x9000,   0x5000
+otadata,  data, ota,     0xe000,   0x2000
+app0,     app,  ota_0,   0x10000,  0x280000
+doom,     app,  ota_1,   0x290000, 0xE0000
+wad,      data, 0x40,    0x370000, 0x401000
+doomsav,  data, spiffs,  0x771000, 0x8F000

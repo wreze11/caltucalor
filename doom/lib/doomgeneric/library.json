@@ -1,0 +1,7 @@
+{
+  "name": "doomgeneric",
+  "version": "0.0.0",
+  "description": "Doom engine (doomgeneric, GPL v2) s upravami CALTUCALOR",
+  "license": "GPL-2.0-only",
+  "build": { "flags": ["-w", "-I../doomport"], "includeDir": "." }
+}
