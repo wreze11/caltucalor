@@ -443,7 +443,7 @@
       <a href="#vyvoj">Vývoj</a>
       <a href="#autor">O autorech</a>
     </nav>
-    <div class="pill">verze 8.4</div>
+    <div class="pill">verze 8.5</div>
   </div>
 </header>
 
@@ -460,7 +460,7 @@
           a program do něj nahraješ z prohlížeče – stačí USB-C kabel. Nově se ho jde zeptat i na cokoli
           jiného: <a href="#ai">AI</a> (Claude) přes hotspot z mobilu.</p>
         <div class="cta">
-          <a class="btn" href="#nainstalovat">Nainstalovat verzi 8.4</a>
+          <a class="btn" href="#nainstalovat">Nainstalovat verzi 8.5</a>
           <a class="btn ghost" href="#navod">Návod v PDF</a>
           <a class="btn ghost" href="#historie">Co je nového</a>
         </div>
@@ -485,7 +485,7 @@
 
     <section class="block" id="nainstalovat">
       <div class="card">
-        <h2>Instalace verze 8.4</h2>
+        <h2>Instalace verze 8.5</h2>
         <p class="sub">Když už v kalkulačce Caltucalor je, tohle ji jen aktualizuje. Co je nového, najdeš
           v <a href="#historie">historii aktualizací</a>.</p>
 
@@ -514,8 +514,8 @@
           <div>
             <h3>Nainstaluj</h3>
             <div class="install">
-              <esp-web-install-button id="installer" manifest="firmware/8.4/dotyk/manifest.json">
-                <button slot="activate" class="btn">Nainstalovat verzi 8.4</button>
+              <esp-web-install-button id="installer" manifest="firmware/8.5/dotyk/manifest.json">
+                <button slot="activate" class="btn">Nainstalovat verzi 8.5</button>
                 <span slot="unsupported" class="note">Tenhle prohlížeč neumí s kalkulačkou mluvit přes USB.
                   Otevři stránku na počítači v <b>Chrome</b> nebo <b>Edge</b>.</span>
                 <span slot="not-allowed" class="note">Instalace funguje jen na stránce s adresou <b>https://</b>.</span>
@@ -597,7 +597,7 @@
             nahrání programu, první spuštění s kalibrací dotyku, ovládání a co dělat, když něco nefunguje.</p>
           <div class="cta">
             <a class="btn" href="caltucalor-navod.pdf" target="_blank" rel="noopener">Otevřít návod</a>
-            <span class="size">PDF · 512 kB · psaný pro verzi 7.9, stavba platí i pro 8.4</span>
+            <span class="size">PDF · 512 kB · psaný pro verzi 7.9, stavba platí i pro 8.5</span>
           </div>
         </div>
         <a class="pages" href="caltucalor-navod.pdf" target="_blank" rel="noopener" aria-label="Otevřít návod v PDF">
@@ -659,12 +659,12 @@
   <section class="tab" id="historie" data-tab>
     <div class="tab-head">
       <p class="eyebrow">Historie aktualizací</p>
-      <h1>37 verzí od 25. 10. 2026</h1>
+      <h1>38 verzí od 25. 10. 2026</h1>
       <p class="lead">Velké aktualizace přinesly nové režimy a velké změny, malé jsou opravy a menší novinky.</p>
     </div>
     <div class="history-head">
       <div class="legend"><span><span class="badge" style="background:var(--accent);color:var(--accent-ink)">Velká</span> 8×</span>
-        <span><span class="badge" style="background:var(--surface-hi);color:var(--dim)">Malá</span> 29×</span></div>
+        <span><span class="badge" style="background:var(--surface-hi);color:var(--dim)">Malá</span> 30×</span></div>
       <div class="filter" role="group" aria-label="Které aktualizace ukázat">
         <button type="button" data-filter="vse" aria-pressed="true">Vše</button>
         <button type="button" data-filter="velke" aria-pressed="false">Velké</button>
@@ -672,7 +672,8 @@
       </div>
     </div>
     <ol class="updates" id="updates" data-filter="vse">
-      <li class="upd minor"><div class="row"><span class="ver">8.4</span><span class="badge">Malá aktualizace</span><span class="name">Stabilnější kalkulačka</span><time>8. 12. 2026</time><span class="badge now">aktuální</span></div><ul><li>AI po každé otázce uvolní všechnu paměť. Dřív po každé otázce kus paměti zůstal zabraný (otázka, odpověď, kopie hesla k hotspotu); heslo i klíč se teď po otázce přepíšou nulami.</li><li>Když uprostřed výpočtu dojde paměť (třeba u velké matice), kalkulačka napíše „Málo paměti – výpočet zrušen“ a počítá dál. Dřív se restartovala.</li><li>Grafy na dvou jádrech: když paměť dojde na druhém jádře, kalkulačka to ohlásí. Dřív se chyba ztratila a graf mohl být neúplný.</li><li>Když se při startu nespustí displej klávesnice, napíše to hlavní displej dole a v menu – dřív jen Serial Monitor.</li><li>Nový příkaz <code>pamet</code> ukáže volnou paměť (RAM, PSRAM), podrobně i zásobníky úloh v Serial Monitoru.</li></ul></li>
+      <li class="upd minor"><div class="row"><span class="ver">8.5</span><span class="badge">Malá aktualizace</span><span class="name">Stupně slovem a celá nápověda</span><time>8. 12. 2026</time><span class="badge now">aktuální</span></div><ul><li>Zápis <code>cos 60deg</code> teď znamená totéž co <code>cos 60°</code> = 0,5. Dřív vyšlo −0,0166, i když displej ukazoval „cos 60°“ (a <code>tan 45deg</code> vyšlo 0,028).</li><li>Nápověda (přehled) a Novinky už nemají useknuté řádky. V dotykové verzi je v přehledu místo mobilu USB a příkazy <code>snimek</code>, <code>pamet</code>, <code>baterie</code>, <code>kb</code>.</li><li>V Maticích hláška „neznámý znak“ ukáže celý znak (°, …) – dřív jen otazník.</li><li>V menu má položka Novinky správné číslo verze (dřív pořád „co je ve verzi 8.0“).</li><li>Kontrola, že všechno ostatní funguje stejně jako ve verzi 8.3: přes 12 000 příkazů v simulátoru se stejným kódem, stejné odpovědi i obraz displeje.</li></ul></li>
+      <li class="upd minor"><div class="row"><span class="ver">8.4</span><span class="badge">Malá aktualizace</span><span class="name">Stabilnější kalkulačka</span><time>8. 12. 2026</time></div><ul><li>AI po každé otázce uvolní všechnu paměť. Dřív po každé otázce kus paměti zůstal zabraný (otázka, odpověď, kopie hesla k hotspotu); heslo i klíč se teď po otázce přepíšou nulami.</li><li>Když uprostřed výpočtu dojde paměť (třeba u velké matice), kalkulačka napíše „Málo paměti – výpočet zrušen“ a počítá dál. Dřív se restartovala.</li><li>Grafy na dvou jádrech: když paměť dojde na druhém jádře, kalkulačka to ohlásí. Dřív se chyba ztratila a graf mohl být neúplný.</li><li>Když se při startu nespustí displej klávesnice, napíše to hlavní displej dole a v menu – dřív jen Serial Monitor.</li><li>Nový příkaz <code>pamet</code> ukáže volnou paměť (RAM, PSRAM), podrobně i zásobníky úloh v Serial Monitoru.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.3</span><span class="badge">Malá aktualizace</span><span class="name">Oprava hledání na webu</span><time>26. 11. 2026</time></div><ul><li>Když server hledání odmítne, kalkulačka to zkusí jinak – bez místa, pak novější verzí hledání – a co funguje, si zapamatuje.</li><li>Když hledání nejde vůbec, je důvod pod odpovědí a ve Stavu a klávesa web píše „nejde“ (znovu zkusit: web vyp a zap).</li><li>Ve verzi 8.2 se po prvním odmítnutí hledání potichu vypnulo, klávesa dál ukazovala „zap“ a Claude psal, že hledat nemůže.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.2</span><span class="badge">Malá aktualizace</span><span class="name">AI hledá na webu a zná čas</span><time>26. 11. 2026</time></div><ul><li>Claude umí hledat na internetu – počasí, zprávy, kurzy, otevírací doby. Hledá server Anthropicu, kalkulačka nic nestahuje; hledání stojí 0,01 $. Při hledání je dole vidět, co hledá, a pod odpovědí jsou zdroje.</li><li>Místo pro počasí nastaví <code>ai mesto Brno</code>, hledání vypne klávesa web na záložce Volby.</li><li>Claude zná aktuální datum a čas – kalkulačka si přesný čas stáhne po připojení k hotspotu.</li><li>Délka odpovědi: stručně, normálně, nebo podrobně (klávesa odpověď). Výchozí je normálně – delší a s vysvětlením.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.1</span><span class="badge">Malá aktualizace</span><span class="name">Zašifrovaný API klíč a heslo</span><time>26. 11. 2026</time></div><ul><li>API klíč a heslo hotspotu jsou v kalkulačce zašifrované – v nahraném programu i v paměti. Kdo si stáhne obsah paměti nebo soubor s programem, klíč ani heslo v něm jako text nenajde.</li><li>Klíč uložený v paměti je zašifrovaný klíčem, který je pro každý čip jiný – z jedné kalkulačky do jiné se přenést nedá.</li><li>Klíč a heslo uložené ve verzi 8.0 se při prvním spuštění zašifrují samy; v config.h se nic nemění.</li><li>Dál se vydává jen verze s dotykovou klávesnicí. Verze s klávesnicí v mobilu skončila verzí 8.0.</li></ul></li>
@@ -722,8 +723,8 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>45 dní</b><span>od první verze po 8.4</span></div>
-      <div class="stat"><b>37 verzí</b><span>8 velkých, 29 malých</span></div>
+      <div class="stat"><b>45 dní</b><span>od první verze po 8.5</span></div>
+      <div class="stat"><b>38 verzí</b><span>8 velkých, 30 malých</span></div>
       <div class="stat"><b>36 000</b><span>řádků C++ (bez vygenerovaných písem a ikon)</span></div>
       <div class="stat"><b>1,2 mil.</b><span>příkladů porovnaných s původní kalkulačkou</span></div>
     </div>
@@ -938,7 +939,7 @@
   </aside>
 
   <footer>
-    Caltucalor 8.4 · © 2026 wreze · původní Caltucalor v C#: <b>hamter</b> · instalace přes <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>
+    Caltucalor 8.5 · © 2026 wreze · původní Caltucalor v C#: <b>hamter</b> · instalace přes <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>
     (Apache 2.0) · písmo <a href="fonts/LICENSE-Inter.txt">Inter</a> (SIL OFL 1.1)
     · dotyková verze obsahuje i skrytý Doom (shareware © id Software, engine <a href="https://github.com/ozkl/doomgeneric">doomgeneric</a>,
     GPL v2 – <a href="https://github.com/wreze11/caltucalor/tree/main/doom">zdrojový kód na GitHubu</a>,
