@@ -207,6 +207,21 @@
   .variant .tags { margin-top: 10px; }
   .variant .tags li { font-size: 12.5px; padding: 2px 9px; }
 
+  /* NOVÉ (8.6): co nahrát – pruh paměti flash (oddíly v poměru velikosti, výplň = jak je program velký) */
+  .flash { margin-top: 14px; padding: 14px 16px 12px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--hairline); }
+  .flash-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 14.5px; margin-bottom: 10px; }
+  .flash-head span { color: var(--dim); }
+  .flash-bar { display: flex; gap: 3px; height: 16px; }
+  .seg { position: relative; flex: 0 0 auto; min-width: 4px; border-radius: 4px; overflow: hidden; background: var(--surface-hi); }
+  .seg i { position: absolute; inset: 0 auto 0 0; transition: width .2s, background .2s; }
+  .seg.write i { background: var(--accent); }
+  .seg.sys.write i { background: var(--blue); }
+  .seg.keep i { background: repeating-linear-gradient(135deg, var(--faint) 0 4px, var(--surface-hi) 4px 8px); }
+  .flash-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--dim); }
+  .flash-legend b { color: var(--text); font-weight: 600; }
+  .flash-legend em { font-style: normal; color: var(--faint); }
+  .flash-legend em.up { color: var(--accent); }
+
   /* návod v PDF */
   .guide {
     display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; overflow: hidden;
@@ -496,7 +511,7 @@
             <path d="M15 4v5M20 4v5M25 4v5M15 31v5M20 31v5M25 31v5M4 15h5M4 20h5M4 25h5M31 15h5M31 20h5M31 25h5"
               stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
-          <div><b>Seeed XIAO ESP32S3</b>
+          <div><b>Seeed XIAO ESP32S3 · 8 MB flash</b>
             <span>hlavní displej ST7789 240 × 320 · klávesnice 3,5" ST7796S 480 × 320 · zapojení je v <a href="#navod">návodu</a></span></div>
         </div>
 
@@ -512,6 +527,43 @@
         <div class="step">
           <div class="num">2</div>
           <div>
+            <h3>Vyber, co nahrát</h3>
+            <div class="variants" role="group" aria-label="Programy v kalkulačce">
+              <label class="variant on">
+                <input type="checkbox" checked disabled>
+                <span class="name">Kalkulačka 8.6 <span class="rec">vždycky</span></span>
+                <span class="desc">Program kalkulačky, <b>2,4 MB</b>. Uložené grafy, nastavení a klíč pro AI zůstanou.</span>
+              </label>
+              <label class="variant on" id="pick-doom-card">
+                <input type="checkbox" id="pick-doom" checked>
+                <span class="name">Doom <span class="rec">skrytá hra</span></span>
+                <span class="desc">Program hry a data DOOM1.WAD, <b>4,7 MB</b> – nahrávání trvá o minutu déle.
+                  Bez zaškrtnutí zůstane Doom, který už v kalkulačce je (naposledy se změnil ve verzi 7.9).</span>
+              </label>
+            </div>
+            <div class="flash" id="flash">
+              <div class="flash-head"><b>Paměť flash 8 MB</b><span id="flash-sum">nahraje se 7,1 MB</span></div>
+              <div class="flash-bar" aria-hidden="true">
+                <span class="seg sys write" style="flex-basis: 0.78%" title="Zavaděč a tabulka oddílů"><i style="width: 100%"></i></span>
+                <span class="seg write" style="flex-basis: 31.25%" title="Kalkulačka"><i style="width: 95.9%"></i></span>
+                <span class="seg write" data-doom style="flex-basis: 10.94%" title="Doom"><i style="width: 74.3%"></i></span>
+                <span class="seg write" data-doom style="flex-basis: 50.05%" title="Data hry"><i style="width: 99.9%"></i></span>
+                <span class="seg keep" style="flex-basis: 6.98%" title="Uložené hry"><i style="width: 0%"></i></span>
+              </div>
+              <ul class="flash-legend">
+                <li><b>Kalkulačka</b> 2,4 z 2,5 MB <em class="up">nahraje se</em></li>
+                <li><b>Doom</b> 0,7 z 0,9 MB <em class="up" data-doom-state>nahraje se</em></li>
+                <li><b>Data hry</b> 4,0 z 4,0 MB <em class="up" data-doom-state>nahraje se</em></li>
+                <li><b>Uložené hry</b> 0,6 MB <em>nemění se</em></li>
+              </ul>
+            </div>
+            <p class="hint">Na desku s 16 MB flash (XIAO ESP32S3 Plus) se připravuje verze, do které se vejde víc programů.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">3</div>
+          <div>
             <h3>Nainstaluj</h3>
             <div class="install">
               <esp-web-install-button id="installer" manifest="firmware/8.6/dotyk/manifest.json">
@@ -520,7 +572,7 @@
                   Otevři stránku na počítači v <b>Chrome</b> nebo <b>Edge</b>.</span>
                 <span slot="not-allowed" class="note">Instalace funguje jen na stránce s adresou <b>https://</b>.</span>
               </esp-web-install-button>
-              <div class="chosen"><b>Dotyková klávesnice</b> · asi dvě minuty · uložené grafy zůstanou</div>
+              <div class="chosen" id="chosen"><b>Kalkulačka a Doom</b> · asi dvě minuty · uložené grafy zůstanou</div>
             </div>
           </div>
         </div>
@@ -532,9 +584,9 @@
           <ol>
             <li>Prohlížeč se zeptá na port – vyber ten s kalkulačkou (třeba <b>USB JTAG/serial debug unit</b>
               nebo <b>COM…</b>) a dej <b>Připojit</b>.</li>
-            <li>V okně (je anglicky) klikni na <b>Install Caltucalor – dotyková klávesnice</b>.</li>
-            <li><b>Erase device</b> nech <b>nezaškrtnuté</b> – uložené grafy a nastavení zůstanou.</li>
-            <li><b>Next</b> → <b>Install</b>. Nahrávání trvá asi dvě minuty (jsou v něm i data skryté hry), pak se kalkulačka sama restartuje.</li>
+            <li>V okně (je anglicky) klikni na <b>Install <span id="ewt-name">Caltucalor 8.6 – kalkulačka a Doom</span></b>.</li>
+            <li><b>Erase device</b> nech <b>nezaškrtnuté</b> – uložené grafy a nastavení zůstanou<span id="erase-doom" hidden> (a Erase by smazal i Doom)</span>.</li>
+            <li><b>Next</b> → <b>Install</b>. Nahrávání trvá <span id="ewt-time">asi dvě minuty (jsou v něm i data skryté hry)</span>, pak se kalkulačka sama restartuje.</li>
             <li>Poprvé se na klávesnici ukáže kalibrace – ťukni doprostřed tří křížků.</li>
             <li>Číslo verze najdeš v kalkulačce v <b>Nastavení</b> vpravo dole.</li>
           </ol>
@@ -672,7 +724,7 @@
       </div>
     </div>
     <ol class="updates" id="updates" data-filter="vse">
-      <li class="upd minor"><div class="row"><span class="ver">8.6</span><span class="badge">Malá aktualizace</span><span class="name">Víc volné paměti</span><time>8. 12. 2026</time><span class="badge now">aktuální</span></div><ul><li>Historie na displeji klávesnice je teď v PSRAM (8 MB). Dřív si každý příklad v historii bral malou interní RAM – dlouhý příklad až 8 kB – a po pár desítkách dlouhých výpočtů mohla paměť dojít: AI se pak nepřipojila nebo výpočet skončil hláškou „Málo paměti“.</li><li>Šifrované spojení s AI bere paměť z PSRAM. Dřív si během každé otázky vzalo z interní RAM přes 32 kB a volné zbylo i jen 26 kB.</li><li>Oba displeje sdílí jednu vyrovnávací paměť pro přenos obrazu (sběrnici stejně má vždycky jen jeden) – o 25 kB víc volné RAM napořád.</li><li>Jinak se nic nemění: v simulátoru se stejným kódem dávají 8.5 a 8.6 na přes 3 700 příkazů stejné odpovědi i obraz (liší se jen Novinky) a klávesnice kreslí historii stejně.</li></ul></li>
+      <li class="upd minor"><div class="row"><span class="ver">8.6</span><span class="badge">Malá aktualizace</span><span class="name">Víc volné paměti</span><time>8. 12. 2026</time><span class="badge now">aktuální</span></div><ul><li>Historie na displeji klávesnice je teď v PSRAM (8 MB). Dřív si každý příklad v historii bral malou interní RAM – dlouhý příklad až 8 kB – a po pár desítkách dlouhých výpočtů mohla paměť dojít: AI se pak nepřipojila nebo výpočet skončil hláškou „Málo paměti“.</li><li>Šifrované spojení s AI bere paměť z PSRAM. Dřív si během každé otázky vzalo z interní RAM přes 32 kB a volné zbylo i jen 26 kB.</li><li>Oba displeje sdílí jednu vyrovnávací paměť pro přenos obrazu (sběrnici stejně má vždycky jen jeden) – o 25 kB víc volné RAM napořád.</li><li>Na webu jde při instalaci vybrat, co se nahraje: jen kalkulačka (asi minuta), nebo i Doom (asi dvě minuty). Bez Dooma zůstane v kalkulačce ten, který tam už je.</li><li>Jinak se nic nemění: v simulátoru se stejným kódem dávají 8.5 a 8.6 na přes 3 700 příkazů stejné odpovědi i obraz (liší se jen Novinky) a klávesnice kreslí historii stejně.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.5</span><span class="badge">Malá aktualizace</span><span class="name">Stupně slovem a celá nápověda</span><time>8. 12. 2026</time></div><ul><li>Zápis <code>cos 60deg</code> teď znamená totéž co <code>cos 60°</code> = 0,5. Dřív vyšlo −0,0166, i když displej ukazoval „cos 60°“ (a <code>tan 45deg</code> vyšlo 0,028).</li><li>Nápověda (přehled) a Novinky už nemají useknuté řádky. V dotykové verzi je v přehledu místo mobilu USB a příkazy <code>snimek</code>, <code>pamet</code>, <code>baterie</code>, <code>kb</code>.</li><li>V Maticích hláška „neznámý znak“ ukáže celý znak (°, …) – dřív jen otazník.</li><li>V menu má položka Novinky správné číslo verze (dřív pořád „co je ve verzi 8.0“).</li><li>Kontrola, že všechno ostatní funguje stejně jako ve verzi 8.3: přes 12 000 příkazů v simulátoru se stejným kódem, stejné odpovědi i obraz displeje.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.4</span><span class="badge">Malá aktualizace</span><span class="name">Stabilnější kalkulačka</span><time>8. 12. 2026</time></div><ul><li>AI po každé otázce uvolní všechnu paměť. Dřív po každé otázce kus paměti zůstal zabraný (otázka, odpověď, kopie hesla k hotspotu); heslo i klíč se teď po otázce přepíšou nulami.</li><li>Když uprostřed výpočtu dojde paměť (třeba u velké matice), kalkulačka napíše „Málo paměti – výpočet zrušen“ a počítá dál. Dřív se restartovala.</li><li>Grafy na dvou jádrech: když paměť dojde na druhém jádře, kalkulačka to ohlásí. Dřív se chyba ztratila a graf mohl být neúplný.</li><li>Když se při startu nespustí displej klávesnice, napíše to hlavní displej dole a v menu – dřív jen Serial Monitor.</li><li>Nový příkaz <code>pamet</code> ukáže volnou paměť (RAM, PSRAM), podrobně i zásobníky úloh v Serial Monitoru.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.3</span><span class="badge">Malá aktualizace</span><span class="name">Oprava hledání na webu</span><time>26. 11. 2026</time></div><ul><li>Když server hledání odmítne, kalkulačka to zkusí jinak – bez místa, pak novější verzí hledání – a co funguje, si zapamatuje.</li><li>Když hledání nejde vůbec, je důvod pod odpovědí a ve Stavu a klávesa web píše „nejde“ (znovu zkusit: web vyp a zap).</li><li>Ve verzi 8.2 se po prvním odmítnutí hledání potichu vypnulo, klávesa dál ukazovala „zap“ a Claude psal, že hledat nemůže.</li></ul></li>
@@ -951,6 +1003,38 @@
 <dialog id="lightbox" aria-label="Zvětšený obrázek"><img alt=""><p></p></dialog>
 
 <script type="module" src="esp-web-tools/install-button.js"></script>
+<script>
+  // ---- NOVÉ (8.6): co nahrát – kalkulačka vždycky, Doom (program + DOOM1.WAD) podle zaškrtnutí.
+  // Bez Dooma se oddíly "doom" a "wad" nepřepisují: Doom, který v kalkulačce už je, zůstane.
+  (function () {
+    var doom = document.getElementById("pick-doom"), btn = document.getElementById("installer");
+    if (!doom || !btn) return;
+    var dir = "firmware/8.6/dotyk/";
+    var card = document.getElementById("pick-doom-card"), chosen = document.getElementById("chosen");
+    function set(id, text) { var e = document.getElementById(id); if (e) e.textContent = text; }
+    function update() {
+      var on = doom.checked;
+      btn.setAttribute("manifest", dir + (on ? "manifest.json" : "manifest-kalkulacka.json"));
+      card.classList.toggle("on", on);
+      document.querySelectorAll("#flash [data-doom]").forEach(function (s) {
+        s.classList.toggle("write", on);
+        s.classList.toggle("keep", !on);
+      });
+      document.querySelectorAll("#flash [data-doom-state]").forEach(function (e) {
+        e.textContent = on ? "nahraje se" : "zůstane, jak je";
+        e.classList.toggle("up", on);
+      });
+      set("flash-sum", on ? "nahraje se 7,1 MB" : "nahraje se 2,4 MB");
+      chosen.innerHTML = on ? "<b>Kalkulačka a Doom</b> · asi dvě minuty · uložené grafy zůstanou"
+                            : "<b>Jen kalkulačka</b> · asi minuta · uložené grafy i Doom zůstanou";
+      set("ewt-name", on ? "Caltucalor 8.6 – kalkulačka a Doom" : "Caltucalor 8.6 – jen kalkulačka");
+      set("ewt-time", on ? "asi dvě minuty (jsou v něm i data skryté hry)" : "asi minutu");
+      document.getElementById("erase-doom").hidden = on;
+    }
+    doom.addEventListener("change", update);
+    update();
+  })();
+</script>
 <script>
   // ---- NOVÉ (7.6): snímek obrazovky přes USB (Web Serial). Kalkulačka na příkaz "snimek" pošle text:
   // @@SNIMEK n, pak pro každý displej @@OBRAZ jméno šířka výška rle565, řádky base64 a @@KONEC jméno CRC32.

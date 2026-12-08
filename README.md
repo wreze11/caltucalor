@@ -9,7 +9,9 @@ Program je pro desku Seeed XIAO ESP32S3 a hlavní displej ST7789:
 - `firmware/<verze>/dotyk/` – klávesnice na druhém, dotykovém displeji (od verze 8.1 jediná vydávaná),
 - `firmware/<verze>/web/` – klávesnice na webové stránce v mobilu přes Wi-Fi kalkulačky (naposled 8.0).
 
-Každá má svůj `manifest.json`. Starší verze 6.x jsou ve `firmware/<verze>/xiao/` (jen klávesnice v mobilu).
+Každá má svůj `manifest.json`. Od verze 8.6 má dotyková verze i `manifest-kalkulacka.json` – jen program
+kalkulačky bez Dooma (oddíly `doom` a `wad` se nepřepíšou); který manifest se použije, vybírá stránka
+v kroku „Vyber, co nahrát“. Starší verze 6.x jsou ve `firmware/<verze>/xiao/` (jen klávesnice v mobilu).
 Návod (součástky, zapojení obou verzí, baterie, instalace, první spuštění) je v `caltucalor-navod.pdf`.
 Písmo [Inter](https://rsms.me/inter/) (SIL OFL 1.1) je ve složce `fonts`.
 Ve složce `demo` je kód kalkulačky přeložený do WebAssembly – živá ukázka nahoře na stránce.
