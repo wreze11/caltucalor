@@ -188,7 +188,7 @@
   .panel li b { color: var(--text); font-weight: 600; }
 
   /* výběr verze programu (dotyková klávesnice / klávesnice v mobilu) */
-  .variants { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .variants { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
   .variant {
     position: relative; display: block; cursor: pointer; padding: 16px 18px 16px 50px; border-radius: 14px;
     background: var(--bg-2); border: 1px solid var(--hairline); transition: border-color .15s, background .15s;
@@ -221,6 +221,33 @@
   .flash-legend b { color: var(--text); font-weight: 600; }
   .flash-legend em { font-style: normal; color: var(--faint); }
   .flash-legend em.up { color: var(--accent); }
+
+  /* NOVÉ (8.7): aplikace v menu – zaškrtávátka s číslem položky menu */
+  .apps-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px;
+    margin: 18px 0 8px; font-size: 14.5px; }
+  .apps-head span { color: var(--faint); }
+  button.link { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+  button.link:hover { text-decoration: underline; }
+  button.link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+  .apps label {
+    display: flex; align-items: center; gap: 9px; cursor: pointer; padding: 9px 12px; border-radius: 11px; font-size: 14.5px;
+    background: var(--bg-2); border: 1px solid var(--hairline); transition: border-color .15s, background .15s, opacity .15s;
+  }
+  .apps label:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--hairline)); }
+  .apps label:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .apps input { width: 16px; height: 16px; margin: 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+  .apps span { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .apps i {
+    font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--dim); background: var(--surface-hi);
+    border-radius: 5px; padding: 1px 6px; flex: none;
+  }
+  .apps label.on { border-color: color-mix(in srgb, var(--accent) 55%, var(--hairline)); background: color-mix(in srgb, var(--accent) 7%, var(--bg-2)); }
+  .apps label:not(.on) span { color: var(--faint); }
+  .apps label.off-dep { opacity: .55; cursor: not-allowed; }
+  .apps-save .size { color: var(--faint); font-size: 14px; }
+  .apps-save .size.ok { color: var(--accent); }
+  .apps-save .size.err { color: var(--warn, #f0a35e); }
 
   /* návod v PDF */
   .guide {
@@ -434,6 +461,9 @@
     .features, .projects { grid-template-columns: 1fr; }
     .card { padding: 22px 16px; }
     .variants { grid-template-columns: 1fr; }
+    .apps { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .apps label { padding: 8px 9px; font-size: 13.5px; gap: 7px; }
+    .apps i { display: none; }
     .guide { padding: 22px 16px; }
     .shot { padding: 22px 16px; }
     .major { padding: 20px 18px 18px; }
@@ -458,7 +488,7 @@
       <a href="#vyvoj">Vývoj</a>
       <a href="#autor">O autorech</a>
     </nav>
-    <div class="pill">verze 8.6</div>
+    <div class="pill">verze 8.7</div>
   </div>
 </header>
 
@@ -475,7 +505,7 @@
           a program do něj nahraješ z prohlížeče – stačí USB-C kabel. Nově se ho jde zeptat i na cokoli
           jiného: <a href="#ai">AI</a> (Claude) přes hotspot z mobilu.</p>
         <div class="cta">
-          <a class="btn" href="#nainstalovat">Nainstalovat verzi 8.6</a>
+          <a class="btn" href="#nainstalovat">Nainstalovat verzi 8.7</a>
           <a class="btn ghost" href="#navod">Návod v PDF</a>
           <a class="btn ghost" href="#historie">Co je nového</a>
         </div>
@@ -500,7 +530,7 @@
 
     <section class="block" id="nainstalovat">
       <div class="card">
-        <h2>Instalace verze 8.6</h2>
+        <h2>Instalace verze 8.7</h2>
         <p class="sub">Když už v kalkulačce Caltucalor je, tohle ji jen aktualizuje. Co je nového, najdeš
           v <a href="#historie">historii aktualizací</a>.</p>
 
@@ -531,27 +561,52 @@
             <div class="variants" role="group" aria-label="Programy v kalkulačce">
               <label class="variant on">
                 <input type="checkbox" checked disabled>
-                <span class="name">Kalkulačka 8.6 <span class="rec">vždycky</span></span>
-                <span class="desc">Program kalkulačky, <b>2,4 MB</b>. Uložené grafy, nastavení a klíč pro AI zůstanou.</span>
+                <span class="name">Kalkulačka 8.7 <span class="rec">vždycky</span></span>
+                <span class="desc">Výpočty, Nastavení, Nápověda a Novinky, <b id="calc-size">2,4 MB</b>. Uložené grafy,
+                  nastavení a klíč pro AI zůstanou.</span>
+              </label>
+              <label class="variant on" id="pick-ai-card">
+                <input type="checkbox" id="pick-ai" checked>
+                <span class="name">AI <span class="rec">menu 15</span></span>
+                <span class="desc">Otázky na Clauda přes hotspot z mobilu. Wi-Fi a šifrování zaberou <b>0,6 MB</b> –
+                  bez zaškrtnutí se nahraje menší program kalkulačky.</span>
               </label>
               <label class="variant on" id="pick-doom-card">
                 <input type="checkbox" id="pick-doom" checked>
                 <span class="name">Doom <span class="rec">skrytá hra</span></span>
                 <span class="desc">Program hry a data DOOM1.WAD, <b>4,7 MB</b> – nahrávání trvá o minutu déle.
-                  Bez zaškrtnutí zůstane Doom, který už v kalkulačce je (naposledy se změnil ve verzi 7.9).</span>
+                  Bez zaškrtnutí se nenahraje a skrytá hra spustí hada.</span>
               </label>
             </div>
+            <div class="apps-head"><b>Aplikace v menu</b>
+              <span><button type="button" class="link" id="apps-all">všechny</button> ·
+                <button type="button" class="link" id="apps-none">žádné</button></span></div>
+            <div class="apps" id="apps" role="group" aria-label="Aplikace v menu">
+              <label><input type="checkbox" data-bit="2" checked><span><i>2</i>Grafy</span></label>
+              <label><input type="checkbox" data-bit="11" checked><span><i>11</i>Uložené grafy</span></label>
+              <label><input type="checkbox" data-bit="3" checked><span><i>3</i>Komplexní čísla</span></label>
+              <label><input type="checkbox" data-bit="4" checked><span><i>4</i>Matice</span></label>
+              <label><input type="checkbox" data-bit="5" checked><span><i>5</i>Rovnice</span></label>
+              <label><input type="checkbox" data-bit="6" checked><span><i>6</i>Matematika</span></label>
+              <label><input type="checkbox" data-bit="7" checked><span><i>7</i>Součástky</span></label>
+              <label><input type="checkbox" data-bit="8" checked><span><i>8</i>Obvody</span></label>
+              <label><input type="checkbox" data-bit="9" checked><span><i>9</i>Soustavy</span></label>
+              <label><input type="checkbox" data-bit="10" checked><span><i>10</i>Proměnné</span></label>
+              <label><input type="checkbox" data-bit="16" checked><span><i>km/h</i>Převody jednotek</span></label>
+            </div>
+            <p class="hint">Vypnutá aplikace se v kalkulačce schová z menu i z klávesnice – napsaný příkaz dál funguje.
+              Tyhle aplikace jsou malé (dohromady asi 0,5 MB), místo uvolní jen AI a Doom.</p>
             <div class="flash" id="flash">
-              <div class="flash-head"><b>Paměť flash 8 MB</b><span id="flash-sum">nahraje se 7,1 MB</span></div>
+              <div class="flash-head"><b>Paměť flash 8 MB</b><span id="flash-sum">nahraje se 7,1 MB · vejde se</span></div>
               <div class="flash-bar" aria-hidden="true">
                 <span class="seg sys write" style="flex-basis: 0.78%" title="Zavaděč a tabulka oddílů"><i style="width: 100%"></i></span>
-                <span class="seg write" style="flex-basis: 31.25%" title="Kalkulačka"><i style="width: 95.9%"></i></span>
+                <span class="seg write" style="flex-basis: 31.25%" title="Kalkulačka"><i id="calc-fill" style="width: 96.2%"></i></span>
                 <span class="seg write" data-doom style="flex-basis: 10.94%" title="Doom"><i style="width: 74.3%"></i></span>
                 <span class="seg write" data-doom style="flex-basis: 50.05%" title="Data hry"><i style="width: 99.9%"></i></span>
                 <span class="seg keep" style="flex-basis: 6.98%" title="Uložené hry"><i style="width: 0%"></i></span>
               </div>
               <ul class="flash-legend">
-                <li><b>Kalkulačka</b> 2,4 z 2,5 MB <em class="up">nahraje se</em></li>
+                <li><b>Kalkulačka</b> <span id="calc-legend">2,4 z 2,5 MB</span> <em class="up">nahraje se</em></li>
                 <li><b>Doom</b> 0,7 z 0,9 MB <em class="up" data-doom-state>nahraje se</em></li>
                 <li><b>Data hry</b> 4,0 z 4,0 MB <em class="up" data-doom-state>nahraje se</em></li>
                 <li><b>Uložené hry</b> 0,6 MB <em>nemění se</em></li>
@@ -566,13 +621,27 @@
           <div>
             <h3>Nainstaluj</h3>
             <div class="install">
-              <esp-web-install-button id="installer" manifest="firmware/8.6/dotyk/manifest.json">
-                <button slot="activate" class="btn">Nainstalovat verzi 8.6</button>
+              <esp-web-install-button id="installer" manifest="firmware/8.7/dotyk/manifest.json">
+                <button slot="activate" class="btn">Nainstalovat verzi 8.7</button>
                 <span slot="unsupported" class="note">Tenhle prohlížeč neumí s kalkulačkou mluvit přes USB.
                   Otevři stránku na počítači v <b>Chrome</b> nebo <b>Edge</b>.</span>
                 <span slot="not-allowed" class="note">Instalace funguje jen na stránce s adresou <b>https://</b>.</span>
               </esp-web-install-button>
-              <div class="chosen" id="chosen"><b>Kalkulačka a Doom</b> · asi dvě minuty · uložené grafy zůstanou</div>
+              <div class="chosen" id="chosen"><b>Kalkulačka s AI a Doom</b> · asi dvě minuty · uložené grafy zůstanou</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h3>Ulož výběr aplikací</h3>
+            <p class="text">Až se kalkulačka po nahrání restartuje, klikni na tlačítko a vyber stejný port. Kalkulačka si
+              výběr zapamatuje i přes další aktualizace a menu se hned změní. Jde to kdykoli i bez nového nahrávání.</p>
+            <div class="install apps-save">
+              <button type="button" class="btn ghost" id="apps-save">Uložit výběr do kalkulačky</button>
+              <span class="size" id="apps-status" role="status" aria-live="polite">Pošle se příkaz
+                <code id="apps-cmd">aplikace 0x3fffe</code> – jde napsat i v Serial Monitoru (115200).</span>
             </div>
           </div>
         </div>
@@ -584,10 +653,12 @@
           <ol>
             <li>Prohlížeč se zeptá na port – vyber ten s kalkulačkou (třeba <b>USB JTAG/serial debug unit</b>
               nebo <b>COM…</b>) a dej <b>Připojit</b>.</li>
-            <li>V okně (je anglicky) klikni na <b>Install <span id="ewt-name">Caltucalor 8.6 – kalkulačka a Doom</span></b>.</li>
+            <li>V okně (je anglicky) klikni na <b>Install <span id="ewt-name">Caltucalor 8.7 – kalkulačka s AI a Doom</span></b>.</li>
             <li><b>Erase device</b> nech <b>nezaškrtnuté</b> – uložené grafy a nastavení zůstanou<span id="erase-doom" hidden> (a Erase by smazal i Doom)</span>.</li>
             <li><b>Next</b> → <b>Install</b>. Nahrávání trvá <span id="ewt-time">asi dvě minuty (jsou v něm i data skryté hry)</span>, pak se kalkulačka sama restartuje.</li>
             <li>Poprvé se na klávesnici ukáže kalibrace – ťukni doprostřed tří křížků.</li>
+            <li>Když jsi v kroku 2 nějakou aplikaci odškrtl (nebo ji chceš zase zapnout), ulož výběr v kroku 4 –
+              kalkulačka si ho pamatuje i přes další aktualizace.</li>
             <li>Číslo verze najdeš v kalkulačce v <b>Nastavení</b> vpravo dole.</li>
           </ol>
         </div>
@@ -649,7 +720,7 @@
             nahrání programu, první spuštění s kalibrací dotyku, ovládání a co dělat, když něco nefunguje.</p>
           <div class="cta">
             <a class="btn" href="caltucalor-navod.pdf" target="_blank" rel="noopener">Otevřít návod</a>
-            <span class="size">PDF · 512 kB · psaný pro verzi 7.9, stavba platí i pro 8.6</span>
+            <span class="size">PDF · 512 kB · psaný pro verzi 7.9, stavba platí i pro 8.7</span>
           </div>
         </div>
         <a class="pages" href="caltucalor-navod.pdf" target="_blank" rel="noopener" aria-label="Otevřít návod v PDF">
@@ -711,12 +782,12 @@
   <section class="tab" id="historie" data-tab>
     <div class="tab-head">
       <p class="eyebrow">Historie aktualizací</p>
-      <h1>39 verzí od 25. 10. 2026</h1>
+      <h1>40 verzí od 25. 10. 2026</h1>
       <p class="lead">Velké aktualizace přinesly nové režimy a velké změny, malé jsou opravy a menší novinky.</p>
     </div>
     <div class="history-head">
       <div class="legend"><span><span class="badge" style="background:var(--accent);color:var(--accent-ink)">Velká</span> 8×</span>
-        <span><span class="badge" style="background:var(--surface-hi);color:var(--dim)">Malá</span> 31×</span></div>
+        <span><span class="badge" style="background:var(--surface-hi);color:var(--dim)">Malá</span> 32×</span></div>
       <div class="filter" role="group" aria-label="Které aktualizace ukázat">
         <button type="button" data-filter="vse" aria-pressed="true">Vše</button>
         <button type="button" data-filter="velke" aria-pressed="false">Velké</button>
@@ -724,7 +795,8 @@
       </div>
     </div>
     <ol class="updates" id="updates" data-filter="vse">
-      <li class="upd minor"><div class="row"><span class="ver">8.6</span><span class="badge">Malá aktualizace</span><span class="name">Víc volné paměti</span><time>8. 12. 2026</time><span class="badge now">aktuální</span></div><ul><li>Historie na displeji klávesnice je teď v PSRAM (8 MB). Dřív si každý příklad v historii bral malou interní RAM – dlouhý příklad až 8 kB – a po pár desítkách dlouhých výpočtů mohla paměť dojít: AI se pak nepřipojila nebo výpočet skončil hláškou „Málo paměti“.</li><li>Šifrované spojení s AI bere paměť z PSRAM. Dřív si během každé otázky vzalo z interní RAM přes 32 kB a volné zbylo i jen 26 kB.</li><li>Oba displeje sdílí jednu vyrovnávací paměť pro přenos obrazu (sběrnici stejně má vždycky jen jeden) – o 25 kB víc volné RAM napořád.</li><li>Na webu jde při instalaci vybrat, co se nahraje: jen kalkulačka (asi minuta), nebo i Doom (asi dvě minuty). Bez Dooma zůstane v kalkulačce ten, který tam už je.</li><li>Jinak se nic nemění: v simulátoru se stejným kódem dávají 8.5 a 8.6 na přes 3 700 příkazů stejné odpovědi i obraz (liší se jen Novinky) a klávesnice kreslí historii stejně.</li></ul></li>
+      <li class="upd minor"><div class="row"><span class="ver">8.7</span><span class="badge">Malá aktualizace</span><span class="name">Výběr aplikací</span><time>9. 12. 2026</time><span class="badge now">aktuální</span></div><ul><li>Při instalaci zaškrtneš, které aplikace v kalkulačce chceš: Grafy, Uložené grafy, Komplexní čísla, Matice, Rovnice, Matematika, Součástky, Obvody, Soustavy, Proměnné, Převody jednotek, AI a Doom. Výpočty, Nastavení, Nápověda a Novinky jsou vždycky.</li><li>Vypnutá aplikace zmizí z menu na displeji i na klávesnici – dlaždice se posunou k sobě a čísla zůstanou (Rovnice jsou pořád 5). Napsaný příkaz dál funguje.</li><li>Bez AI se nahraje menší program kalkulačky: 1,8 MB místo 2,4 MB, bez Wi-Fi a šifrování. Bez Doomu se hra nenahraje a skrytá hra spustí hada.</li><li>Výběr se po nahrání uloží do kalkulačky přes USB (krok 4) a jde kdykoli změnit bez nového nahrávání. V Serial Monitoru: <code>aplikace</code> ukáže, co je zapnuté, <code>aplikace vse</code> zapne všechno.</li><li>Se všemi aplikacemi zapnutými se nic nemění: v simulátoru dávají 8.6 a 8.7 stejné odpovědi i obraz (liší se jen číslo verze) a klávesnice taky.</li></ul></li>
+      <li class="upd minor"><div class="row"><span class="ver">8.6</span><span class="badge">Malá aktualizace</span><span class="name">Víc volné paměti</span><time>8. 12. 2026</time></div><ul><li>Historie na displeji klávesnice je teď v PSRAM (8 MB). Dřív si každý příklad v historii bral malou interní RAM – dlouhý příklad až 8 kB – a po pár desítkách dlouhých výpočtů mohla paměť dojít: AI se pak nepřipojila nebo výpočet skončil hláškou „Málo paměti“.</li><li>Šifrované spojení s AI bere paměť z PSRAM. Dřív si během každé otázky vzalo z interní RAM přes 32 kB a volné zbylo i jen 26 kB.</li><li>Oba displeje sdílí jednu vyrovnávací paměť pro přenos obrazu (sběrnici stejně má vždycky jen jeden) – o 25 kB víc volné RAM napořád.</li><li>Na webu jde při instalaci vybrat, co se nahraje: jen kalkulačka (asi minuta), nebo i Doom (asi dvě minuty). Bez Dooma zůstane v kalkulačce ten, který tam už je.</li><li>Jinak se nic nemění: v simulátoru se stejným kódem dávají 8.5 a 8.6 na přes 3 700 příkazů stejné odpovědi i obraz (liší se jen Novinky) a klávesnice kreslí historii stejně.</li><li>Naměřeno na kalkulačce (příkaz <code>pamet</code>): po zapnutí 193 kB volné interní RAM místo 168, během otázky na AI nejméně 87 kB místo 33 a 12 dlouhých příkladů v historii ubere 7 kB místo 75.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.5</span><span class="badge">Malá aktualizace</span><span class="name">Stupně slovem a celá nápověda</span><time>8. 12. 2026</time></div><ul><li>Zápis <code>cos 60deg</code> teď znamená totéž co <code>cos 60°</code> = 0,5. Dřív vyšlo −0,0166, i když displej ukazoval „cos 60°“ (a <code>tan 45deg</code> vyšlo 0,028).</li><li>Nápověda (přehled) a Novinky už nemají useknuté řádky. V dotykové verzi je v přehledu místo mobilu USB a příkazy <code>snimek</code>, <code>pamet</code>, <code>baterie</code>, <code>kb</code>.</li><li>V Maticích hláška „neznámý znak“ ukáže celý znak (°, …) – dřív jen otazník.</li><li>V menu má položka Novinky správné číslo verze (dřív pořád „co je ve verzi 8.0“).</li><li>Kontrola, že všechno ostatní funguje stejně jako ve verzi 8.3: přes 12 000 příkazů v simulátoru se stejným kódem, stejné odpovědi i obraz displeje.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.4</span><span class="badge">Malá aktualizace</span><span class="name">Stabilnější kalkulačka</span><time>8. 12. 2026</time></div><ul><li>AI po každé otázce uvolní všechnu paměť. Dřív po každé otázce kus paměti zůstal zabraný (otázka, odpověď, kopie hesla k hotspotu); heslo i klíč se teď po otázce přepíšou nulami.</li><li>Když uprostřed výpočtu dojde paměť (třeba u velké matice), kalkulačka napíše „Málo paměti – výpočet zrušen“ a počítá dál. Dřív se restartovala.</li><li>Grafy na dvou jádrech: když paměť dojde na druhém jádře, kalkulačka to ohlásí. Dřív se chyba ztratila a graf mohl být neúplný.</li><li>Když se při startu nespustí displej klávesnice, napíše to hlavní displej dole a v menu – dřív jen Serial Monitor.</li><li>Nový příkaz <code>pamet</code> ukáže volnou paměť (RAM, PSRAM), podrobně i zásobníky úloh v Serial Monitoru.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.3</span><span class="badge">Malá aktualizace</span><span class="name">Oprava hledání na webu</span><time>26. 11. 2026</time></div><ul><li>Když server hledání odmítne, kalkulačka to zkusí jinak – bez místa, pak novější verzí hledání – a co funguje, si zapamatuje.</li><li>Když hledání nejde vůbec, je důvod pod odpovědí a ve Stavu a klávesa web píše „nejde“ (znovu zkusit: web vyp a zap).</li><li>Ve verzi 8.2 se po prvním odmítnutí hledání potichu vypnulo, klávesa dál ukazovala „zap“ a Claude psal, že hledat nemůže.</li></ul></li>
@@ -776,8 +848,8 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>45 dní</b><span>od první verze po 8.6</span></div>
-      <div class="stat"><b>39 verzí</b><span>8 velkých, 31 malých</span></div>
+      <div class="stat"><b>46 dní</b><span>od první verze po 8.7</span></div>
+      <div class="stat"><b>40 verzí</b><span>8 velkých, 32 malých</span></div>
       <div class="stat"><b>36 000</b><span>řádků C++ (bez vygenerovaných písem a ikon)</span></div>
       <div class="stat"><b>1,2 mil.</b><span>příkladů porovnaných s původní kalkulačkou</span></div>
     </div>
@@ -841,6 +913,10 @@
             zbývajícího kreditu, klávesnice s písmeny a háčky, matice z odpovědi rovnou do Matic. Spojení je
             šifrované a kalkulačka ověřuje certifikát serveru; od 8.1 jsou zašifrované i klíč a heslo v kalkulačce
             a od 8.2 Claude hledá na webu a zná aktuální čas.</p></li>
+        <li><span class="when">8. – 9. 12.</span><h3>Verze 8.4 – 8.7: stabilita a paměť</h3>
+          <p>Prověrka celé kalkulačky: tisíce simulovaných nedostatků paměti bez jediného pádu (8.4), oprava funkcí
+            podle všech příkladů z návodu (8.5), o 25 kB víc volné paměti a historie i spojení s AI v PSRAM (8.6)
+            a výběr aplikací při instalaci – bez AI je program o 0,6 MB menší (8.7).</p></li>
         <li class="next"><span class="when">Dál</span><h3>Další verze</h3>
           <p>Vývoj pokračuje. Každá nová verze se objeví v <a href="#historie">Historii</a> a nainstaluje se
             odsud jedním kliknutím.</p></li>
@@ -992,7 +1068,7 @@
   </aside>
 
   <footer>
-    Caltucalor 8.6 · © 2026 wreze · původní Caltucalor v C#: <b>hamter</b> · instalace přes <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>
+    Caltucalor 8.7 · © 2026 wreze · původní Caltucalor v C#: <b>hamter</b> · instalace přes <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>
     (Apache 2.0) · písmo <a href="fonts/LICENSE-Inter.txt">Inter</a> (SIL OFL 1.1)
     · dotyková verze obsahuje i skrytý Doom (shareware © id Software, engine <a href="https://github.com/ozkl/doomgeneric">doomgeneric</a>,
     GPL v2 – <a href="https://github.com/wreze11/caltucalor/tree/main/doom">zdrojový kód na GitHubu</a>,
@@ -1005,34 +1081,149 @@
 <script type="module" src="esp-web-tools/install-button.js"></script>
 <script>
   // ---- NOVÉ (8.6): co nahrát – kalkulačka vždycky, Doom (program + DOOM1.WAD) podle zaškrtnutí.
-  // Bez Dooma se oddíly "doom" a "wad" nepřepisují: Doom, který v kalkulačce už je, zůstane.
+  // NOVÉ (8.7): + AI (bez ní menší program kalkulačky) a aplikace v menu. Manifest podle AI a Doomu
+  // (4 varianty), aplikace se po nahrání uloží do kalkulačky příkazem "aplikace 0x…" přes USB (krok 4).
+  // Bity masky jako v kalkulačce (UiTypes.h): k = položka menu k, 16 = převody jednotek, 17 = Doom,
+  // 1, 12, 13, 14 (Výpočty, Nastavení, Nápověda, Novinky) jsou vždycky.
   (function () {
-    var doom = document.getElementById("pick-doom"), btn = document.getElementById("installer");
-    if (!doom || !btn) return;
-    var dir = "firmware/8.6/dotyk/";
-    var card = document.getElementById("pick-doom-card"), chosen = document.getElementById("chosen");
+    var doom = document.getElementById("pick-doom"), ai = document.getElementById("pick-ai");
+    var btn = document.getElementById("installer");
+    if (!doom || !ai || !btn) return;
+    var dir = "firmware/8.7/dotyk/";
+    var MB = 1048576, PART = 2621440;                       // oddíl kalkulačky 2,5 MB
+    var SIZE = { ai: 2521408, bezai: 1879248 };             // firmware.bin, firmware-bezai.bin
+    var DOOM = 681728 + 4196020, SYS = 15088 + 3072 + 8192; // doom.bin + DOOM1.WAD, zavaděč + oddíly + boot_app0
+    var ALWAYS = (1 << 1) | (1 << 12) | (1 << 13) | (1 << 14);
+    var apps = Array.prototype.slice.call(document.querySelectorAll("#apps input[data-bit]"));
+    var chosen = document.getElementById("chosen"), cmd = document.getElementById("apps-cmd");
     function set(id, text) { var e = document.getElementById(id); if (e) e.textContent = text; }
+    function mb(bytes) { return (bytes / MB).toFixed(1).replace(".", ","); }
+    function byBit(bit) { return apps.filter(function (x) { return +x.dataset.bit === bit; })[0]; }
+    // maska výběru (stejně jako appsNormalize v kalkulačce)
+    function mask() {
+      var m = ALWAYS;
+      apps.forEach(function (x) { if (x.checked && !x.disabled) m |= 1 << +x.dataset.bit; });
+      if (ai.checked) m |= 1 << 15;
+      if (doom.checked) m |= 1 << 17;
+      if (!(m & (1 << 2))) m &= ~(1 << 11); // Uložené grafy jen s Grafy
+      return m >>> 0;
+    }
+    window.caltucalorApps = mask; // (krok 4)
     function update() {
-      var on = doom.checked;
-      btn.setAttribute("manifest", dir + (on ? "manifest.json" : "manifest-kalkulacka.json"));
-      card.classList.toggle("on", on);
+      var withAi = ai.checked, withDoom = doom.checked;
+      // manifest.json, manifest-kalkulacka.json, manifest-bezai.json, manifest-bezai-kalkulacka.json
+      btn.setAttribute("manifest", dir + "manifest" + (withAi ? "" : "-bezai") + (withDoom ? "" : "-kalkulacka") + ".json");
+      document.getElementById("pick-ai-card").classList.toggle("on", withAi);
+      document.getElementById("pick-doom-card").classList.toggle("on", withDoom);
+      // Uložené grafy bez Grafů nejdou
+      var graphs = byBit(2), saved = byBit(11);
+      saved.disabled = !graphs.checked;
+      saved.parentNode.classList.toggle("off-dep", !graphs.checked);
+      apps.forEach(function (x) { x.parentNode.classList.toggle("on", x.checked && !x.disabled); });
+      // paměť: kalkulačka s AI / bez AI, Doom
+      var calc = withAi ? SIZE.ai : SIZE.bezai;
+      set("calc-size", mb(calc) + " MB" + (withAi ? "" : " (bez AI)"));
+      document.getElementById("calc-fill").style.width = (calc / PART * 100).toFixed(1) + "%";
+      set("calc-legend", mb(calc) + " z 2,5 MB");
       document.querySelectorAll("#flash [data-doom]").forEach(function (s) {
-        s.classList.toggle("write", on);
-        s.classList.toggle("keep", !on);
+        s.classList.toggle("write", withDoom);
+        s.classList.toggle("keep", !withDoom);
       });
       document.querySelectorAll("#flash [data-doom-state]").forEach(function (e) {
-        e.textContent = on ? "nahraje se" : "zůstane, jak je";
-        e.classList.toggle("up", on);
+        e.textContent = withDoom ? "nahraje se" : "nenahraje se";
+        e.classList.toggle("up", withDoom);
       });
-      set("flash-sum", on ? "nahraje se 7,1 MB" : "nahraje se 2,4 MB");
-      chosen.innerHTML = on ? "<b>Kalkulačka a Doom</b> · asi dvě minuty · uložené grafy zůstanou"
-                            : "<b>Jen kalkulačka</b> · asi minuta · uložené grafy i Doom zůstanou";
-      set("ewt-name", on ? "Caltucalor 8.6 – kalkulačka a Doom" : "Caltucalor 8.6 – jen kalkulačka");
-      set("ewt-time", on ? "asi dvě minuty (jsou v něm i data skryté hry)" : "asi minutu");
-      document.getElementById("erase-doom").hidden = on;
+      var total = SYS + calc + (withDoom ? DOOM : 0);
+      set("flash-sum", "nahraje se " + mb(total) + " MB · vejde se" + (withAi ? "" : " (o 0,6 MB menší program)"));
+      var what = withAi ? "Kalkulačka s AI" : "Kalkulačka bez AI";
+      chosen.innerHTML = "<b>" + what + (withDoom ? " a Doom" : "") + "</b> · " +
+        (withDoom ? "asi dvě minuty" : "asi minuta") + " · uložené grafy zůstanou";
+      set("ewt-name", "Caltucalor 8.7 – kalkulačka " + (withAi ? "s AI" : "bez AI") + (withDoom ? " a Doom" : "")); // (jako name v manifestu)
+      set("ewt-time", withDoom ? "asi dvě minuty (jsou v něm i data skryté hry)" : "asi minutu");
+      document.getElementById("erase-doom").hidden = withDoom;
+      cmd.textContent = "aplikace 0x" + mask().toString(16);
     }
-    doom.addEventListener("change", update);
+    [doom, ai].concat(apps).forEach(function (x) { x.addEventListener("change", update); });
+    document.getElementById("apps-all").addEventListener("click", function () {
+      apps.forEach(function (x) { x.checked = true; });
+      update();
+    });
+    document.getElementById("apps-none").addEventListener("click", function () {
+      apps.forEach(function (x) { x.checked = false; });
+      update();
+    });
     update();
+  })();
+</script>
+<script>
+  // ---- NOVÉ (8.7): krok 4 – výběr aplikací do kalkulačky přes USB (Web Serial): "aplikace 0x…",
+  // kalkulačka odpoví "… (maska 0x…)" a výběr si uloží (NVS).
+  (function () {
+    var save = document.getElementById("apps-save"), status = document.getElementById("apps-status");
+    if (!save || !status) return;
+    var hint = status.innerHTML;
+    function say(html, kind) { status.innerHTML = html; status.className = "size" + (kind ? " " + kind : ""); }
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    save.addEventListener("click", async function () {
+      var m = window.caltucalorApps ? window.caltucalorApps() : 0x3fffe;
+      var line = "aplikace 0x" + m.toString(16);
+      if (!("serial" in navigator)) {
+        say("Tenhle prohlížeč neumí USB – otevři stránku na počítači v Chrome nebo Edge, nebo napiš v Serial Monitoru <code>" + line + "</code>.", "err");
+        return;
+      }
+      var port, writer, reader, reply = "";
+      try {
+        port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 115200 });
+      } catch (e) {
+        if (e && e.name === "NotFoundError") say("Žádný port nevybrán.");
+        else say("Port se nepodařilo otevřít: " + e.message + " (zavři Serial Monitor, instalaci nebo jinou kartu)", "err");
+        return;
+      }
+      save.disabled = true;
+      try {
+        // (DTR zapnout dřív než vypnout RTS – kombinace RTS bez DTR by ESP32 restartovala)
+        try { await port.setSignals({ dataTerminalReady: true }); await port.setSignals({ requestToSend: false }); } catch (e) {}
+        writer = port.writable.getWriter();
+        reader = port.readable.getReader();
+        var dec = new TextDecoder(), buf = "";
+        var reading = (async function () {
+          try {
+            for (;;) {
+              var r = await reader.read();
+              if (r.done) break;
+              buf += dec.decode(r.value, { stream: true });
+              var i;
+              while ((i = buf.indexOf("\n")) >= 0) {
+                var l = buf.slice(0, i).replace(/\r$/, "");
+                buf = buf.slice(i + 1);
+                if (/maska 0x[0-9a-f]+/i.test(l)) reply = l.replace(/^\[USB\][^>]*->\s*/, "");
+              }
+            }
+          } catch (e) {}
+        })();
+        say("Ukládám…");
+        var enc = new TextEncoder();
+        await writer.write(enc.encode("\n"));
+        await wait(300);
+        await writer.write(enc.encode(line + "\n"));
+        for (var t = 0; t < 30 && !reply; t++) await wait(100);
+        try { await reader.cancel(); } catch (e) {}
+        await reading;
+      } catch (e) {
+        say("Spojení s kalkulačkou se přerušilo (" + e.message + ").", "err");
+      }
+      try { if (reader) reader.releaseLock(); } catch (e) {}
+      try { if (writer) writer.releaseLock(); } catch (e) {}
+      try { await port.close(); } catch (e) {}
+      save.disabled = false;
+      var esc = function (t) { return t.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+      var want = "maska 0x" + m.toString(16);
+      if (reply && reply.toLowerCase().indexOf(want) >= 0) say(esc(reply), "ok");
+      else if (reply) say("Kalkulačka uložila něco jiného, než je vybrané: " + esc(reply), "err");
+      else if (status.className.indexOf("err") < 0)
+        say("Kalkulačka neodpověděla – má verzi 8.7 nebo novější? Je to správný port? (" + hint + ")", "err");
+    });
   })();
 </script>
 <script>
