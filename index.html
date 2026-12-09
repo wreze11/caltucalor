@@ -521,7 +521,7 @@
       <a href="#vyvoj">Vývoj</a>
       <a href="#autor">O autorech</a>
     </nav>
-    <div class="pill">verze 9.0</div>
+    <div class="pill">verze 9.1</div>
   </div>
 </header>
 
@@ -539,7 +539,7 @@
           jiného: <a href="#ai">AI</a> (Claude) přes hotspot z mobilu. Nově umí <b>Graphator</b>: efekty,
           které z grafu udělají živý barevný obraz.</p>
         <div class="cta">
-          <a class="btn" href="#nainstalovat">Nainstalovat verzi 9.0</a>
+          <a class="btn" href="#nainstalovat">Nainstalovat verzi 9.1</a>
           <a class="btn ghost" href="#navod">Návod v PDF</a>
           <a class="btn ghost" href="#historie">Co je nového</a>
         </div>
@@ -564,7 +564,7 @@
 
     <section class="block" id="nainstalovat">
       <div class="card">
-        <h2>Instalace verze 9.0</h2>
+        <h2>Instalace verze 9.1</h2>
         <p class="sub">Když už v kalkulačce Caltucalor je, tohle ji jen aktualizuje. Co je nového, najdeš
           v <a href="#historie">historii aktualizací</a>.</p>
 
@@ -608,7 +608,7 @@
             <div class="variants" role="group" aria-label="Programy v kalkulačce">
               <label class="variant on">
                 <input type="checkbox" checked disabled>
-                <span class="name">Kalkulačka 9.0 <span class="rec">vždycky</span></span>
+                <span class="name">Kalkulačka 9.1 <span class="rec">vždycky</span></span>
                 <span class="desc">Výpočty, Nastavení, Nápověda a Novinky, <b id="calc-size">2,4 MB</b>. Uložené grafy,
                   nastavení a klíč pro AI zůstanou.</span>
               </label>
@@ -620,9 +620,9 @@
               </label>
               <label class="variant on" id="pick-doom-card">
                 <input type="checkbox" id="pick-doom" checked>
-                <span class="name">Doom <span class="rec">skrytá hra</span></span>
-                <span class="desc">Program hry a data DOOM1.WAD, <b>4,7 MB</b> – nahrávání trvá o minutu déle.
-                  Bez zaškrtnutí se nenahraje a skrytá hra spustí hada.</span>
+                <span class="name">Skrytá hra</span>
+                <span class="desc">Program hry a její data, <b>4,7 MB</b> – nahrávání trvá o minutu déle.
+                  Bez zaškrtnutí se nenahraje a místo ní se spustí had.</span>
               </label>
             </div>
             <div class="apps-head"><b>Aplikace v menu</b>
@@ -642,19 +642,19 @@
               <label><input type="checkbox" data-bit="16" checked><span><i>km/h</i>Převody jednotek</span></label>
             </div>
             <p class="hint">Vypnutá aplikace se v kalkulačce schová z menu i z klávesnice – napsaný příkaz dál funguje.
-              Tyhle aplikace jsou malé (dohromady asi 0,5 MB), místo uvolní jen AI a Doom.</p>
+              Tyhle aplikace jsou malé (dohromady asi 0,5 MB), místo uvolní jen AI a skrytá hra.</p>
             <div class="flash" id="flash">
               <div class="flash-head"><b id="flash-title">Paměť flash 8 MB</b><span id="flash-sum">nahraje se 7,1 MB · vejde se</span></div>
               <div class="flash-bar" id="flash-bar" aria-hidden="true">
                 <span class="seg sys write" style="flex-basis: 0.78%" title="Zavaděč a tabulka oddílů"><i style="width: 100%"></i></span>
                 <span class="seg write" style="flex-basis: 31.25%" title="Kalkulačka"><i id="calc-fill" style="width: 96.4%"></i></span>
-                <span class="seg write" data-doom style="flex-basis: 10.94%" title="Doom"><i style="width: 74.3%"></i></span>
+                <span class="seg write" data-doom style="flex-basis: 10.94%" title="Hra"><i style="width: 74.3%"></i></span>
                 <span class="seg write" data-doom style="flex-basis: 50.05%" title="Data hry"><i style="width: 99.9%"></i></span>
                 <span class="seg keep" style="flex-basis: 6.98%" title="Uložené hry"><i style="width: 0%"></i></span>
               </div>
               <ul class="flash-legend" id="flash-legend">
                 <li><b>Kalkulačka</b> <span id="calc-legend">2,4 z 2,5 MB</span> <em class="up">nahraje se</em></li>
-                <li><b>Doom</b> 0,7 z 0,9 MB <em class="up" data-doom-state>nahraje se</em></li>
+                <li><b>Hra</b> 0,7 z 0,9 MB <em class="up" data-doom-state>nahraje se</em></li>
                 <li><b>Data hry</b> 4,0 z 4,0 MB <em class="up" data-doom-state>nahraje se</em></li>
                 <li><b>Uložené hry</b> 0,6 MB <em>nemění se</em></li>
               </ul>
@@ -668,13 +668,13 @@
           <div>
             <h3>Nainstaluj</h3>
             <div class="install">
-              <esp-web-install-button id="installer" manifest="firmware/9.0/dotyk/manifest.json">
-                <button slot="activate" class="btn">Nainstalovat verzi 9.0</button>
+              <esp-web-install-button id="installer" manifest="firmware/9.1/dotyk/manifest.json">
+                <button slot="activate" class="btn">Nainstalovat verzi 9.1</button>
                 <span slot="unsupported" class="note">Tenhle prohlížeč neumí s kalkulačkou mluvit přes USB.
                   Otevři stránku na počítači v <b>Chrome</b> nebo <b>Edge</b>.</span>
                 <span slot="not-allowed" class="note">Instalace funguje jen na stránce s adresou <b>https://</b>.</span>
               </esp-web-install-button>
-              <div class="chosen" id="chosen"><b>Kalkulačka s AI a Doom</b> · asi dvě minuty · uložené grafy zůstanou</div>
+              <div class="chosen" id="chosen"><b>Kalkulačka s AI + skrytá hra</b> · asi dvě minuty · uložené grafy zůstanou</div>
             </div>
           </div>
         </div>
@@ -700,8 +700,8 @@
           <ol>
             <li>Prohlížeč se zeptá na port – vyber ten s kalkulačkou (třeba <b>USB JTAG/serial debug unit</b>
               nebo <b>COM…</b>) a dej <b>Připojit</b>.</li>
-            <li>V okně (je anglicky) klikni na <b>Install <span id="ewt-name">Caltucalor 9.0 – kalkulačka s AI a Doom</span></b>.</li>
-            <li><b>Erase device</b> nech <b>nezaškrtnuté</b> – uložené grafy a nastavení zůstanou<span id="erase-doom" hidden> (a Erase by smazal i Doom)</span>.</li>
+            <li>V okně (je anglicky) klikni na <b>Install <span id="ewt-name">Caltucalor 9.1 – kalkulačka s AI + skrytá hra</span></b>.</li>
+            <li><b>Erase device</b> nech <b>nezaškrtnuté</b> – uložené grafy a nastavení zůstanou<span id="erase-doom" hidden> (a Erase by smazal i skrytou hru)</span>.</li>
             <li><b>Next</b> → <b>Install</b>. Nahrávání trvá <span id="ewt-time">asi dvě minuty (jsou v něm i data skryté hry)</span>, pak se kalkulačka sama restartuje.</li>
             <li>Poprvé se na klávesnici ukáže kalibrace – ťukni doprostřed tří křížků.</li>
             <li>Když jsi v kroku 2 nějakou aplikaci odškrtl (nebo ji chceš zase zapnout), ulož výběr v kroku 4 –
@@ -763,13 +763,13 @@
     <section class="block" id="navod">
       <div class="guide">
         <div>
-          <p class="eyebrow">Návod · 13 stran</p>
+          <p class="eyebrow">Návod · 14 stran</p>
           <h2>Celá stavba v jednom PDF</h2>
-          <p>Součástky, piny desky XIAO, zapojení krok za krokem, baterie s nabíječkou a vypínačem,
+          <p>Součástky, piny desky XIAO (i verze Plus s 16 MB), zapojení krok za krokem, baterie s nabíječkou a vypínačem,
             nahrání programu, první spuštění s kalibrací dotyku, ovládání a co dělat, když něco nefunguje.</p>
           <div class="cta">
             <a class="btn" href="caltucalor-navod.pdf" target="_blank" rel="noopener">Otevřít návod</a>
-            <span class="size">PDF · 512 kB · psaný pro verzi 7.9, stavba platí i pro 9.0</span>
+            <span class="size">PDF · 602 kB · psaný pro verzi 7.9, stavba platí i pro 9.1 · nově strana 4a: deska s 16 MB</span>
           </div>
         </div>
         <a class="pages" href="caltucalor-navod.pdf" target="_blank" rel="noopener" aria-label="Otevřít návod v PDF">
@@ -833,12 +833,12 @@
   <section class="tab" id="historie" data-tab>
     <div class="tab-head">
       <p class="eyebrow">Historie aktualizací</p>
-      <h1>43 verzí od 25. 10. 2026</h1>
+      <h1>44 verzí od 25. 10. 2026</h1>
       <p class="lead">Velké aktualizace přinesly nové režimy a velké změny, malé jsou opravy a menší novinky.</p>
     </div>
     <div class="history-head">
       <div class="legend"><span><span class="badge" style="background:var(--accent);color:var(--accent-ink)">Velká</span> 9×</span>
-        <span><span class="badge" style="background:var(--surface-hi);color:var(--dim)">Malá</span> 34×</span></div>
+        <span><span class="badge" style="background:var(--surface-hi);color:var(--dim)">Malá</span> 35×</span></div>
       <div class="filter" role="group" aria-label="Které aktualizace ukázat">
         <button type="button" data-filter="vse" aria-pressed="true">Vše</button>
         <button type="button" data-filter="velke" aria-pressed="false">Velké</button>
@@ -846,11 +846,12 @@
       </div>
     </div>
     <ol class="updates" id="updates" data-filter="vse">
-      <li class="upd major"><div class="big">9<small>verze</small></div><span class="badge">Velká aktualizace</span><span class="badge now">aktuální</span><h3>Graphator</h3><time>9. 12. 2026</time><ul><li>Graphator – efekty křivek podle aplikace Graphator: křivka v Grafech může být efekt, který každý snímek mění barevné plátno pod grafem – jen tam, kde křivka je (uvnitř oblasti jako x² + y² &lt; 9, nebo na čáře y = sin(x)).</li><li>Šest efektů: Barva (vyplní, guma maže), Šíření (barvy se rozlézají), LSD (prázdná místa se barví a barvy pomalu bloudí), Řazení (body podle jasu ve směru x a y), Míchání a Blednutí (do průhledna nebo do černé).</li><li>Na klávesnici je v Grafech nová záložka Efekty: výběr křivky a efektu, barvy, šance, směr řazení, ▶ ⏸, krok, rychlost, obrysy a 4 ukázky na jedno ťuknutí – Květ, Pruhy, Kruh a Vlna. Vyzkoušet to jde i v živé ukázce nahoře (Grafy → záložka Efekty).</li><li>Příkazy: <code>graphator</code>, <code>graphator ukázka 2</code>, <code>efekt 1 lsd</code>, <code>efekt 2 barva červená</code>, <code>efekty</code> – všechno je v nápovědě 2.</li><li>Vyzkoušeno na skutečné kalkulačce: ukázky běží 31, 14, 7 a 10 snímků za sekundu (Kruh v každém snímku znovu počítá graf s časem t). Plátno je v PSRAM a po vypnutí Graphatoru se paměť vrátí.</li><li>Verze s klávesnicí v mobilu (poslední vydaná byla 8.0) je smazaná i z kódu a kód kalkulačky je rozdělený do menších souborů – kalkulačka dělá totéž co dřív.</li></ul></li>
+      <li class="upd minor"><div class="row"><span class="ver">9.1</span><span class="badge">Malá aktualizace</span><span class="name">Ťuknutí jen rozsvítí, Graphator anglicky</span><time>10. 12. 2026</time><span class="badge now">aktuální</span></div><ul><li>Ztlumený displej se prvním ťuknutím jen rozsvítí – nic se nezmáčkne a klávesy reagují až další ťuknutí. Dřív to platilo jen u úplně zhasnutého displeje.</li><li>Efekty Graphatoru se jmenují anglicky jako v aplikaci Graphator: Fill, Spread, LSD, Sort, Blend a Fade. Česky jdou v příkazech psát dál.</li><li>Šance u LSD a Sort jde nastavit po 1 % – tlačítka − a + se při držení opakují, nebo příkaz <code>efekt 1 sance 37</code>.</li><li>Nová klávesa <b>smazat vše</b> na záložce Efekty (a příkaz <code>graphator vše</code>) smaže najednou grafy i plátno a Graphator zůstane zapnutý – další graf hned kreslí; <b>smazat plátno</b> vedle ní vyčistí jen plátno.</li><li>Opravené barvy na 3,5" displeji klávesnice (Waveshare ST7796S): měl prohozenou červenou a modrou, takže „červená“ v Graphatoru byla modrá a oranžová křivka modrá. Teď červená tečka svítí červeně. Kdyby nějaký jiný displej měl barvy naopak, napiš jednou <code>kb rgb</code> – nastavení se uloží.</li><li>Návod v PDF má novou stranu 4a: jak zapojit desku XIAO ESP32S3 Plus s 16 MB (piny D0–D10 jsou stejné, D11–D19 zůstanou volné).</li></ul></li>
+      <li class="upd major"><div class="big">9<small>verze</small></div><span class="badge">Velká aktualizace</span><h3>Graphator</h3><time>9. 12. 2026</time><ul><li>Graphator – efekty křivek podle aplikace Graphator: křivka v Grafech může být efekt, který každý snímek mění barevné plátno pod grafem – jen tam, kde křivka je (uvnitř oblasti jako x² + y² &lt; 9, nebo na čáře y = sin(x)).</li><li>Šest efektů: Barva (vyplní, guma maže), Šíření (barvy se rozlézají), LSD (prázdná místa se barví a barvy pomalu bloudí), Řazení (body podle jasu ve směru x a y), Míchání a Blednutí (do průhledna nebo do černé).</li><li>Na klávesnici je v Grafech nová záložka Efekty: výběr křivky a efektu, barvy, šance, směr řazení, ▶ ⏸, krok, rychlost, obrysy a 4 ukázky na jedno ťuknutí – Květ, Pruhy, Kruh a Vlna. Vyzkoušet to jde i v živé ukázce nahoře (Grafy → záložka Efekty).</li><li>Příkazy: <code>graphator</code>, <code>graphator ukázka 2</code>, <code>efekt 1 lsd</code>, <code>efekt 2 barva červená</code>, <code>efekty</code> – všechno je v nápovědě 2.</li><li>Vyzkoušeno na skutečné kalkulačce: ukázky běží 31, 14, 7 a 10 snímků za sekundu (Kruh v každém snímku znovu počítá graf s časem t). Plátno je v PSRAM a po vypnutí Graphatoru se paměť vrátí.</li><li>Verze s klávesnicí v mobilu (poslední vydaná byla 8.0) je smazaná i z kódu a kód kalkulačky je rozdělený do menších souborů – kalkulačka dělá totéž co dřív.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.9</span><span class="badge">Malá aktualizace</span><span class="name">Nabitá baterie ukazuje 100 %</span><time>9. 12. 2026</time></div><ul><li>Po dobití kalkulačka ukazovala třeba 92 %, i když nabíječka svítila, že je nabito. Odpočatá plná baterie má 4,15–4,18 V (4,20 V je jen během nabíjení), takže 100 % je teď od 4,16 V.</li><li>Měření baterie (dělič a převodník) se může o pár desítek mV plést a nahoře je 1 % jen asi 5 mV. Kalkulačka se opravu doučí sama: když je při nabíjení zapnutá a nabíječka přejde na konstantní napětí (drží 4,20 V), ví, kolik má měření ukazovat. Oprava se uloží a platí i pro nabíjení vypnuté kalkulačky.</li><li>Když nabíjení skončí, ukáže kalkulačka 100 % – dřív spadla rovnou na hodnotu podle napětí. Během nabíjení ukazuje nejvýš 99 %.</li><li>Po nabití vypnuté kalkulačky stačí jednou napsat <code>baterie plna</code>, když nabíječka svítí, že je nabito. Příkaz <code>baterie</code> ukáže, odkud je oprava měření (z multimetru, nebo naučená při nabíjení).</li><li>Ověřeno na modelu baterie, nabíječky a kalkulačky v počítači: po dobití 100 % (8.8 ukázala 92 %) a při vybíjení se procenta drží skutečného nabití v průměru na 1,6 %. Na skutečné kalkulačce se to teprve vyzkouší.</li><li>Časová osa na záložce <a href="#vyvoj">Vývoj</a> je teď rybí kost: rovná čára je kalkulačka a šikmé větve to, co se vyvíjelo vedle.</li></ul></li>
-      <li class="upd minor"><div class="row"><span class="ver">8.8</span><span class="badge">Malá aktualizace</span><span class="name">Rychlejší kreslení a deska s 16 MB</span><time>9. 12. 2026</time></div><ul><li>Hlavní displej kreslí rychleji: obdélníky a zaoblené dlaždice se vyplňují po dvou pixelech najednou a písmo si průhlednost spočítá jednou za znak, ne pro každý pixel. V simulátoru má kreslení hlavního displeje o 34 % méně práce a klávesnice o 50 % – obraz je pixel po pixelu stejný.</li><li>Dlouhý text, který se nevejde (výsledek, příklad v historii), se zkracuje jedním měřením. Dřív se po každém ubraném znaku měřil celý řádek znovu – u dlouhého výsledku desítky měření v každém snímku.</li><li>Oprava: klávesa x² před číslem nebo tečkou (x²3, x².5) a na začátku řádku ukazovala nad psaným řádkem ^(2) místo ².</li><li>Na webu jde vybrat desku XIAO ESP32S3 Plus s 16 MB flash: kalkulačka tam má 6 MB místa místo 2,5 MB (s AI je teď zaplněná z 96 %), Doom a uložené hry po 1 MB. Instalace před zápisem ověří, že deska 16 MB opravdu má – na desku s 8 MB se tahle verze nenahraje.</li><li>Příkaz <code>pamet</code> ukáže i flash (kolik má deska, s kolika počítá program a kolik místa má kalkulačka) a <code>test grafu</code> napíše, kolik práce udělalo druhé jádro.</li><li>Na záložce <a href="#vyvoj">Vývoj</a> je nová časová osa s větvemi: každá verze, co se kdy vyvíjelo a co se ladilo.</li><li>Jinak se nic nemění: v simulátoru dávají 8.7 a 8.8 na stejném scénáři stejné odpovědi i obraz po každém příkazu.</li></ul></li>
-      <li class="upd minor"><div class="row"><span class="ver">8.7</span><span class="badge">Malá aktualizace</span><span class="name">Výběr aplikací</span><time>9. 12. 2026</time></div><ul><li>Při instalaci zaškrtneš, které aplikace v kalkulačce chceš: Grafy, Uložené grafy, Komplexní čísla, Matice, Rovnice, Matematika, Součástky, Obvody, Soustavy, Proměnné, Převody jednotek, AI a Doom. Výpočty, Nastavení, Nápověda a Novinky jsou vždycky.</li><li>Vypnutá aplikace zmizí z menu na displeji i na klávesnici – dlaždice se posunou k sobě a čísla zůstanou (Rovnice jsou pořád 5). Napsaný příkaz dál funguje.</li><li>Bez AI se nahraje menší program kalkulačky: 1,8 MB místo 2,4 MB, bez Wi-Fi a šifrování. Bez Doomu se hra nenahraje a skrytá hra spustí hada.</li><li>Výběr se po nahrání uloží do kalkulačky přes USB (krok 4) a jde kdykoli změnit bez nového nahrávání. V Serial Monitoru: <code>aplikace</code> ukáže, co je zapnuté, <code>aplikace vse</code> zapne všechno.</li><li>Se všemi aplikacemi zapnutými se nic nemění: v simulátoru dávají 8.6 a 8.7 stejné odpovědi i obraz (liší se jen číslo verze) a klávesnice taky.</li></ul></li>
-      <li class="upd minor"><div class="row"><span class="ver">8.6</span><span class="badge">Malá aktualizace</span><span class="name">Víc volné paměti</span><time>8. 12. 2026</time></div><ul><li>Historie na displeji klávesnice je teď v PSRAM (8 MB). Dřív si každý příklad v historii bral malou interní RAM – dlouhý příklad až 8 kB – a po pár desítkách dlouhých výpočtů mohla paměť dojít: AI se pak nepřipojila nebo výpočet skončil hláškou „Málo paměti“.</li><li>Šifrované spojení s AI bere paměť z PSRAM. Dřív si během každé otázky vzalo z interní RAM přes 32 kB a volné zbylo i jen 26 kB.</li><li>Oba displeje sdílí jednu vyrovnávací paměť pro přenos obrazu (sběrnici stejně má vždycky jen jeden) – o 25 kB víc volné RAM napořád.</li><li>Na webu jde při instalaci vybrat, co se nahraje: jen kalkulačka (asi minuta), nebo i Doom (asi dvě minuty). Bez Dooma zůstane v kalkulačce ten, který tam už je.</li><li>Jinak se nic nemění: v simulátoru se stejným kódem dávají 8.5 a 8.6 na přes 3 700 příkazů stejné odpovědi i obraz (liší se jen Novinky) a klávesnice kreslí historii stejně.</li><li>Naměřeno na kalkulačce (příkaz <code>pamet</code>): po zapnutí 193 kB volné interní RAM místo 168, během otázky na AI nejméně 87 kB místo 33 a 12 dlouhých příkladů v historii ubere 7 kB místo 75.</li></ul></li>
+      <li class="upd minor"><div class="row"><span class="ver">8.8</span><span class="badge">Malá aktualizace</span><span class="name">Rychlejší kreslení a deska s 16 MB</span><time>9. 12. 2026</time></div><ul><li>Hlavní displej kreslí rychleji: obdélníky a zaoblené dlaždice se vyplňují po dvou pixelech najednou a písmo si průhlednost spočítá jednou za znak, ne pro každý pixel. V simulátoru má kreslení hlavního displeje o 34 % méně práce a klávesnice o 50 % – obraz je pixel po pixelu stejný.</li><li>Dlouhý text, který se nevejde (výsledek, příklad v historii), se zkracuje jedním měřením. Dřív se po každém ubraném znaku měřil celý řádek znovu – u dlouhého výsledku desítky měření v každém snímku.</li><li>Oprava: klávesa x² před číslem nebo tečkou (x²3, x².5) a na začátku řádku ukazovala nad psaným řádkem ^(2) místo ².</li><li>Na webu jde vybrat desku XIAO ESP32S3 Plus s 16 MB flash: kalkulačka tam má 6 MB místa místo 2,5 MB (s AI je teď zaplněná z 96 %), skrytá hra a uložené hry po 1 MB. Instalace před zápisem ověří, že deska 16 MB opravdu má – na desku s 8 MB se tahle verze nenahraje.</li><li>Příkaz <code>pamet</code> ukáže i flash (kolik má deska, s kolika počítá program a kolik místa má kalkulačka) a <code>test grafu</code> napíše, kolik práce udělalo druhé jádro.</li><li>Na záložce <a href="#vyvoj">Vývoj</a> je nová časová osa s větvemi: každá verze, co se kdy vyvíjelo a co se ladilo.</li><li>Jinak se nic nemění: v simulátoru dávají 8.7 a 8.8 na stejném scénáři stejné odpovědi i obraz po každém příkazu.</li></ul></li>
+      <li class="upd minor"><div class="row"><span class="ver">8.7</span><span class="badge">Malá aktualizace</span><span class="name">Výběr aplikací</span><time>9. 12. 2026</time></div><ul><li>Při instalaci zaškrtneš, které aplikace v kalkulačce chceš: Grafy, Uložené grafy, Komplexní čísla, Matice, Rovnice, Matematika, Součástky, Obvody, Soustavy, Proměnné, Převody jednotek, AI a skrytá hra. Výpočty, Nastavení, Nápověda a Novinky jsou vždycky.</li><li>Vypnutá aplikace zmizí z menu na displeji i na klávesnici – dlaždice se posunou k sobě a čísla zůstanou (Rovnice jsou pořád 5). Napsaný příkaz dál funguje.</li><li>Bez AI se nahraje menší program kalkulačky: 1,8 MB místo 2,4 MB, bez Wi-Fi a šifrování. Bez skryté hry se nenahraje a místo ní se spustí had.</li><li>Výběr se po nahrání uloží do kalkulačky přes USB (krok 4) a jde kdykoli změnit bez nového nahrávání. V Serial Monitoru: <code>aplikace</code> ukáže, co je zapnuté, <code>aplikace vse</code> zapne všechno.</li><li>Se všemi aplikacemi zapnutými se nic nemění: v simulátoru dávají 8.6 a 8.7 stejné odpovědi i obraz (liší se jen číslo verze) a klávesnice taky.</li></ul></li>
+      <li class="upd minor"><div class="row"><span class="ver">8.6</span><span class="badge">Malá aktualizace</span><span class="name">Víc volné paměti</span><time>8. 12. 2026</time></div><ul><li>Historie na displeji klávesnice je teď v PSRAM (8 MB). Dřív si každý příklad v historii bral malou interní RAM – dlouhý příklad až 8 kB – a po pár desítkách dlouhých výpočtů mohla paměť dojít: AI se pak nepřipojila nebo výpočet skončil hláškou „Málo paměti“.</li><li>Šifrované spojení s AI bere paměť z PSRAM. Dřív si během každé otázky vzalo z interní RAM přes 32 kB a volné zbylo i jen 26 kB.</li><li>Oba displeje sdílí jednu vyrovnávací paměť pro přenos obrazu (sběrnici stejně má vždycky jen jeden) – o 25 kB víc volné RAM napořád.</li><li>Na webu jde při instalaci vybrat, co se nahraje: jen kalkulačka (asi minuta), nebo i skrytá hra (asi dvě minuty). Bez ní zůstane v kalkulačce ta, která tam už je.</li><li>Jinak se nic nemění: v simulátoru se stejným kódem dávají 8.5 a 8.6 na přes 3 700 příkazů stejné odpovědi i obraz (liší se jen Novinky) a klávesnice kreslí historii stejně.</li><li>Naměřeno na kalkulačce (příkaz <code>pamet</code>): po zapnutí 193 kB volné interní RAM místo 168, během otázky na AI nejméně 87 kB místo 33 a 12 dlouhých příkladů v historii ubere 7 kB místo 75.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.5</span><span class="badge">Malá aktualizace</span><span class="name">Stupně slovem a celá nápověda</span><time>8. 12. 2026</time></div><ul><li>Zápis <code>cos 60deg</code> teď znamená totéž co <code>cos 60°</code> = 0,5. Dřív vyšlo −0,0166, i když displej ukazoval „cos 60°“ (a <code>tan 45deg</code> vyšlo 0,028).</li><li>Nápověda (přehled) a Novinky už nemají useknuté řádky. V dotykové verzi je v přehledu místo mobilu USB a příkazy <code>snimek</code>, <code>pamet</code>, <code>baterie</code>, <code>kb</code>.</li><li>V Maticích hláška „neznámý znak“ ukáže celý znak (°, …) – dřív jen otazník.</li><li>V menu má položka Novinky správné číslo verze (dřív pořád „co je ve verzi 8.0“).</li><li>Kontrola, že všechno ostatní funguje stejně jako ve verzi 8.3: přes 12 000 příkazů v simulátoru se stejným kódem, stejné odpovědi i obraz displeje.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.4</span><span class="badge">Malá aktualizace</span><span class="name">Stabilnější kalkulačka</span><time>8. 12. 2026</time></div><ul><li>AI po každé otázce uvolní všechnu paměť. Dřív po každé otázce kus paměti zůstal zabraný (otázka, odpověď, kopie hesla k hotspotu); heslo i klíč se teď po otázce přepíšou nulami.</li><li>Když uprostřed výpočtu dojde paměť (třeba u velké matice), kalkulačka napíše „Málo paměti – výpočet zrušen“ a počítá dál. Dřív se restartovala.</li><li>Grafy na dvou jádrech: když paměť dojde na druhém jádře, kalkulačka to ohlásí. Dřív se chyba ztratila a graf mohl být neúplný.</li><li>Když se při startu nespustí displej klávesnice, napíše to hlavní displej dole a v menu – dřív jen Serial Monitor.</li><li>Nový příkaz <code>pamet</code> ukáže volnou paměť (RAM, PSRAM), podrobně i zásobníky úloh v Serial Monitoru.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">8.3</span><span class="badge">Malá aktualizace</span><span class="name">Oprava hledání na webu</span><time>26. 11. 2026</time></div><ul><li>Když server hledání odmítne, kalkulačka to zkusí jinak – bez místa, pak novější verzí hledání – a co funguje, si zapamatuje.</li><li>Když hledání nejde vůbec, je důvod pod odpovědí a ve Stavu a klávesa web píše „nejde“ (znovu zkusit: web vyp a zap).</li><li>Ve verzi 8.2 se po prvním odmítnutí hledání potichu vypnulo, klávesa dál ukazovala „zap“ a Claude psal, že hledat nemůže.</li></ul></li>
@@ -902,8 +903,8 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>46 dní</b><span>od první verze po 9.0</span></div>
-      <div class="stat"><b>43 verzí</b><span>9 velkých, 34 malých</span></div>
+      <div class="stat"><b>47 dní</b><span>od první verze po 9.1</span></div>
+      <div class="stat"><b>44 verzí</b><span>9 velkých, 35 malých</span></div>
       <div class="stat"><b>36 000</b><span>řádků C++ (bez vygenerovaných písem a ikon)</span></div>
       <div class="stat"><b>1,2 mil.</b><span>příkladů porovnaných s původní kalkulačkou</span></div>
     </div>
@@ -989,7 +990,8 @@
           <p>Efekty z aplikace Graphator přímo v kalkulačce: křivka v Grafech barví, rozlévá, řadí a míchá
             barevné plátno pod grafem – šest efektů, záložka Efekty na klávesnici a čtyři ukázky. Ladilo se na
             skutečné kalkulačce: efekty se počítají na místě a jen tam, kde křivka je, takže ukázky běží 7 až 31
-            snímků za sekundu. Kód je rozdělený do menších souborů a verze s klávesnicí v mobilu je pryč i z kódu.</p></li>
+            snímků za sekundu. Kód je rozdělený do menších souborů a verze s klávesnicí v mobilu je pryč i z kódu. Ve 9.1 se efekty
+            jmenují anglicky jako v Graphatoru a ztlumený displej se prvním ťuknutím jen rozsvítí.</p></li>
         <li class="next"><span class="when">Dál</span><h3>Další verze</h3>
           <p>Vývoj pokračuje. Každá nová verze se objeví v <a href="#historie">Historii</a> a nainstaluje se
             odsud jedním kliknutím.</p></li>
@@ -1141,9 +1143,9 @@
   </aside>
 
   <footer>
-    Caltucalor 9.0 · © 2026 wreze · původní Caltucalor v C#: <b>hamter</b> · instalace přes <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>
+    Caltucalor 9.1 · © 2026 wreze · původní Caltucalor v C#: <b>hamter</b> · instalace přes <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>
     (Apache 2.0) · písmo <a href="fonts/LICENSE-Inter.txt">Inter</a> (SIL OFL 1.1)
-    · dotyková verze obsahuje i skrytý Doom (shareware © id Software, engine <a href="https://github.com/ozkl/doomgeneric">doomgeneric</a>,
+    · dotyková verze obsahuje i skrytou hru (shareware © id Software, engine <a href="https://github.com/ozkl/doomgeneric">doomgeneric</a>,
     GPL v2 – <a href="https://github.com/wreze11/caltucalor/tree/main/doom">zdrojový kód na GitHubu</a>,
     <a href="doom/caltucalor-doom-zdroj.zip">zip</a>)
   </footer>
@@ -1167,13 +1169,13 @@
     var btn = document.getElementById("installer");
     if (!doom || !ai || !btn || !b8 || !b16) return;
     var MB = 1048576;
-    var SIZE = { ai: 2571008, bezai: 1929104 };            // firmware.bin, firmware-bezai.bin (9.0)
+    var SIZE = { ai: 2573280, bezai: 1931408 };            // firmware.bin, firmware-bezai.bin (9.1)
     var DOOMBIN = 681728, WAD = 4196020, SYS = 15088 + 3072 + 8192; // zavaděč + oddíly + boot_app0
     // oddíly (velikosti z partitions_doom.csv a partitions_doom16.csv)
     var BOARDS = {
-      8: { dir: "firmware/9.0/dotyk/", name: "Seeed XIAO ESP32S3 · 8 MB flash", total: 8 * MB, calc: 0x280000,
+      8: { dir: "firmware/9.1/dotyk/", name: "Seeed XIAO ESP32S3 · 8 MB flash", total: 8 * MB, calc: 0x280000,
            doom: 0xE0000, wad: 0x401000, sav: 0x8F000, free: 0 },
-      16: { dir: "firmware/9.0/dotyk16/", name: "Seeed XIAO ESP32S3 Plus · 16 MB flash", total: 16 * MB, calc: 0x600000,
+      16: { dir: "firmware/9.1/dotyk16/", name: "Seeed XIAO ESP32S3 Plus · 16 MB flash", total: 16 * MB, calc: 0x600000,
             doom: 0x100000, wad: 0x401000, sav: 0x100000, free: 0x3EF000 }
     };
     var ALWAYS = (1 << 1) | (1 << 12) | (1 << 13) | (1 << 14);
@@ -1222,13 +1224,13 @@
       document.getElementById("flash-bar").innerHTML =
         seg("sys write", 0x10000, B.total, 1, "Zavaděč a tabulka oddílů") +
         seg("write", B.calc, B.total, calc / B.calc, "Kalkulačka") +
-        seg(w, B.doom, B.total, DOOMBIN / B.doom, "Doom", true) +
+        seg(w, B.doom, B.total, DOOMBIN / B.doom, "Hra", true) +
         seg(w, B.wad, B.total, WAD / B.wad, "Data hry", true) +
         seg("keep", B.sav, B.total, 0, "Uložené hry") +
         (B.free ? seg("free", B.free, B.total, 1, "Volné místo") : "");
       document.getElementById("flash-legend").innerHTML =
         '<li><b>Kalkulačka</b> <span id="calc-legend">' + mb(calc) + " z " + mb(B.calc) + ' MB</span> <em class="up">nahraje se</em></li>' +
-        li("Doom", mb(DOOMBIN) + " z " + mb(B.doom) + " MB", up, withDoom ? "up" : "") +
+        li("Hra", mb(DOOMBIN) + " z " + mb(B.doom) + " MB", up, withDoom ? "up" : "") +
         li("Data hry", mb(WAD) + " z " + mb(B.wad) + " MB", up, withDoom ? "up" : "") +
         li("Uložené hry", mb(B.sav) + " MB", "nemění se") +
         (B.free ? li("Volné", mb(B.free) + " MB", "na další aplikace", "free") : "");
@@ -1236,10 +1238,10 @@
       var total = SYS + calc + (withDoom ? DOOMBIN + WAD : 0);
       set("flash-sum", "nahraje se " + mb(total) + " MB · vejde se" + (withAi ? "" : " (o 0,6 MB menší program)"));
       var what = withAi ? "Kalkulačka s AI" : "Kalkulačka bez AI";
-      chosen.innerHTML = "<b>" + what + (withDoom ? " a Doom" : "") + "</b> · deska " + (big ? 16 : 8) + " MB · " +
+      chosen.innerHTML = "<b>" + what + (withDoom ? " + skrytá hra" : "") + "</b> · deska " + (big ? 16 : 8) + " MB · " +
         (withDoom ? "asi dvě minuty" : "asi minuta") + " · uložené grafy zůstanou";
       // (jako name v manifestu)
-      set("ewt-name", "Caltucalor 9.0 – kalkulačka " + (withAi ? "s AI" : "bez AI") + (withDoom ? " a Doom" : "") + (big ? " (16 MB)" : ""));
+      set("ewt-name", "Caltucalor 9.1 – kalkulačka " + (withAi ? "s AI" : "bez AI") + (withDoom ? " + skrytá hra" : "") + (big ? " (16 MB)" : ""));
       set("ewt-time", withDoom ? "asi dvě minuty (jsou v něm i data skryté hry)" : "asi minutu");
       document.getElementById("erase-doom").hidden = withDoom;
       cmd.textContent = "aplikace 0x" + mask().toString(16);
@@ -2168,7 +2170,7 @@
       m: { name: "Klávesnice v mobilu", color: "#a68cff", note: "skončila verzí 8, v 9.0 smazaná i z kódu" },
       h: { name: "Deska a baterie", color: "#f0c35c" },
       d: { name: "Dotyková klávesnice", color: "#4fd6e0" },
-      s: { name: "Skrytá hra (Doom)", color: "#ff9a5c" },
+      s: { name: "Skrytá hra", color: "#ff9a5c" },
       a: { name: "AI", color: "#f08fd6" },
       c: { name: "Kryt (3D tisk)", color: "#d2b48c" },
       p: { name: "Stabilita a výkon", color: "#b8e05a" }
@@ -2188,7 +2190,7 @@
       ["7.1", "k", "Menu a baterie"], ["7.2", "d", "Displej 3,5\""],
       ["7.3", "d", "Plynulejší", "dotyk na drátech – I2C se po výpadku sám obnoví, rušení na SPI"],
       ["7.4", "g", "Plynulé animace", "zamrznutí – displeje se o SPI střídají po celých obrázcích, hlídač po 8 s"],
-      ["7.5", "g", "Zámek obrazovky"], ["7.6", "k", "Převody jednotek"], ["7.7", "s", "Doom"],
+      ["7.5", "g", "Zámek obrazovky"], ["7.6", "k", "Převody jednotek"], ["7.7", "s", "Skrytá hra"],
       ["7.8", "s", "Oprava hry", "pád v E1M1 (R_MapPlane) – hra dostala paměť se zbytky po kalkulačce; barvy klávesnice jako negativ"],
       ["7.9", "s", "Výběr levelu"], ["8", "a", "AI"], ["8.1", "a", "Šifrovaný klíč"], ["8.2", "a", "Hledání"],
       ["8.3", "a", "Oprava hledání", "hledání na webu se po prvním odmítnutí potichu vypnulo"],
@@ -2210,7 +2212,8 @@
       ["8.6", "p", "Víc paměti", "po desítkách dlouhých výpočtů docházela interní RAM (AI se pak nepřipojila)"],
       ["8.7", "k", "Výběr aplikací"], ["8.8", "p", "Rychlejší kreslení", "nad řádkem ^(2) místo ², zkracování textu měřilo řádek desítkykrát"],
       ["8.9", "h", "Baterie 100 %", "po dobití ukazovala 92 % – horní konec křivky a chyba děliče"],
-      ["9", "g", "Graphator", "na desce jen 6 snímků za sekundu – plátno v PSRAM se pro každý efekt celé četlo a psalo, pruhy se kreslily zvlášť"]
+      ["9", "g", "Graphator", "na desce jen 6 snímků za sekundu – plátno v PSRAM se pro každý efekt celé četlo a psalo, pruhy se kreslily zvlášť"],
+      ["9.1", "d", "Ťuknutí rozsvítí", "první ťuknutí na ztlumený displej zmáčklo klávesu a zároveň ho rozsvítilo"]
     ];
     // z Historie: verze -> {name, date, major, li}
     var info = {};
