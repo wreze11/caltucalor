@@ -521,7 +521,7 @@
       <a href="#vyvoj">Vývoj</a>
       <a href="#autor">O autorech</a>
     </nav>
-    <div class="pill">verze 9.5</div>
+    <div class="pill">verze 9.6</div>
   </div>
 </header>
 
@@ -539,7 +539,7 @@
           jiného: <a href="#ai">AI</a> (Claude) přes hotspot z mobilu. Nově umí <b>Graphator</b>: efekty,
           které z grafu udělají živý barevný obraz.</p>
         <div class="cta">
-          <a class="btn" href="#nainstalovat">Nainstalovat verzi 9.5</a>
+          <a class="btn" href="#nainstalovat">Nainstalovat verzi 9.6</a>
           <a class="btn ghost" href="#navod">Návod v PDF</a>
           <a class="btn ghost" href="#historie">Co je nového</a>
         </div>
@@ -564,7 +564,7 @@
 
     <section class="block" id="nainstalovat">
       <div class="card">
-        <h2>Instalace verze 9.5</h2>
+        <h2>Instalace verze 9.6</h2>
         <p class="sub">Když už v kalkulačce Caltucalor je, tohle ji jen aktualizuje. Co je nového, najdeš
           v <a href="#historie">historii aktualizací</a>.</p>
 
@@ -608,7 +608,7 @@
             <div class="variants" role="group" aria-label="Programy v kalkulačce">
               <label class="variant on">
                 <input type="checkbox" checked disabled>
-                <span class="name">Kalkulačka 9.5 <span class="rec">vždycky</span></span>
+                <span class="name">Kalkulačka 9.6 <span class="rec">vždycky</span></span>
                 <span class="desc">Výpočty, Nastavení, Nápověda a Novinky, <b id="calc-size">2,4 MB</b>. Uložené grafy,
                   nastavení a klíč pro AI zůstanou.</span>
               </label>
@@ -668,8 +668,8 @@
           <div>
             <h3>Nainstaluj</h3>
             <div class="install">
-              <esp-web-install-button id="installer" manifest="firmware/9.5/dotyk/manifest.json">
-                <button slot="activate" class="btn">Nainstalovat verzi 9.5</button>
+              <esp-web-install-button id="installer" manifest="firmware/9.6/dotyk/manifest.json">
+                <button slot="activate" class="btn">Nainstalovat verzi 9.6</button>
                 <span slot="unsupported" class="note">Tenhle prohlížeč neumí s kalkulačkou mluvit přes USB.
                   Otevři stránku na počítači v <b>Chrome</b> nebo <b>Edge</b>.</span>
                 <span slot="not-allowed" class="note">Instalace funguje jen na stránce s adresou <b>https://</b>.</span>
@@ -700,7 +700,7 @@
           <ol>
             <li>Prohlížeč se zeptá na port – vyber ten s kalkulačkou (třeba <b>USB JTAG/serial debug unit</b>
               nebo <b>COM…</b>) a dej <b>Připojit</b>.</li>
-            <li>V okně (je anglicky) klikni na <b>Install <span id="ewt-name">Caltucalor 9.5 – kalkulačka s AI + skrytá hra</span></b>.</li>
+            <li>V okně (je anglicky) klikni na <b>Install <span id="ewt-name">Caltucalor 9.6 – kalkulačka s AI + skrytá hra</span></b>.</li>
             <li><b>Erase device</b> nech <b>nezaškrtnuté</b> – uložené grafy a nastavení zůstanou<span id="erase-doom" hidden> (a Erase by smazal i skrytou hru)</span>.</li>
             <li><b>Next</b> → <b>Install</b>. Nahrávání trvá <span id="ewt-time">asi dvě minuty (jsou v něm i data skryté hry)</span>, pak se kalkulačka sama restartuje.</li>
             <li>Poprvé se na klávesnici ukáže kalibrace – ťukni doprostřed tří křížků.</li>
@@ -769,7 +769,7 @@
             nahrání programu, první spuštění s kalibrací dotyku, ovládání a co dělat, když něco nefunguje.</p>
           <div class="cta">
             <a class="btn" href="caltucalor-navod.pdf" target="_blank" rel="noopener">Otevřít návod</a>
-            <span class="size">PDF · 647 kB · psaný pro verzi 7.9, stavba platí i pro 9.5 · strany 4a a 4b: deska Plus s 16 MB a paměťová karta</span>
+            <span class="size">PDF · 647 kB · psaný pro verzi 7.9, stavba platí i pro 9.6 · strany 4a a 4b: deska Plus s 16 MB a paměťová karta</span>
           </div>
         </div>
         <a class="pages" href="caltucalor-navod.pdf" target="_blank" rel="noopener" aria-label="Otevřít návod v PDF">
@@ -833,12 +833,12 @@
   <section class="tab" id="historie" data-tab>
     <div class="tab-head">
       <p class="eyebrow">Historie aktualizací</p>
-      <h1>48 verzí od 25. 10. 2026</h1>
+      <h1>49 verzí od 25. 10. 2026</h1>
       <p class="lead">Velké aktualizace přinesly nové režimy a velké změny, malé jsou opravy a menší novinky.</p>
     </div>
     <div class="history-head">
       <div class="legend"><span><span class="badge" style="background:var(--accent);color:var(--accent-ink)">Velká</span> 9×</span>
-        <span><span class="badge" style="background:var(--surface-hi);color:var(--dim)">Malá</span> 39×</span></div>
+        <span><span class="badge" style="background:var(--surface-hi);color:var(--dim)">Malá</span> 40×</span></div>
       <div class="filter" role="group" aria-label="Které aktualizace ukázat">
         <button type="button" data-filter="vse" aria-pressed="true">Vše</button>
         <button type="button" data-filter="velke" aria-pressed="false">Velké</button>
@@ -846,7 +846,8 @@
       </div>
     </div>
     <ol class="updates" id="updates" data-filter="vse">
-      <li class="upd minor"><div class="row"><span class="ver">9.5</span><span class="badge">Malá aktualizace</span><span class="name">Paměťová karta na desce Plus</span><time>18. 12. 2026</time><span class="badge now">aktuální</span></div><ul><li>Program pro desku s 16 MB (XIAO ESP32S3 Plus, v kroku 2 <b>Deska 16 MB</b>) umí <b>paměťovou kartu</b> ve slotu displeje klávesnice. Stačí dva dráty navíc: MISO na malou plošku <b>mezi D10 a D9</b> a SD_CS na plošku <b>mezi D9 a D8</b> – v návodu jsou nové strany 4a a 4b s obrázkem desky zespodu a celým zapojením.</li><li>Uložených grafů se na kartu vejde až 999 a s Graphatorem i jejich plátno, takže po otevření kreslí dál, kde skončily. Grafy z paměti kalkulačky se na kartu poprvé samy zkopírují.</li><li>Snímky obrazovky jako PNG – nová klávesa <b>snímek</b> v Grafech na stránce Posun (nebo krátce tlačítko BOOT) – a obrázky plátna Graphatoru s průhledností (klávesa <b>obrázek</b> v Efektech). Příkaz <code>karta</code> ukáže volné místo.</li><li>Na desce s 8 MB karta není: program s AI by se nevešel a deska nemá volné piny. Klávesa snímek tam pošle snímek přes USB jako dřív.</li></ul></li>
+      <li class="upd minor"><div class="row"><span class="ver">9.6</span><span class="badge">Malá aktualizace</span><span class="name">Karta na D19</span><time>21. 12. 2026</time><span class="badge now">aktuální</span></div><ul><li>SD_CS paměťové karty se přesunul z D18 na <b>D19</b> – malou plošku <b>mezi D8 a D7</b>. Ploška D18 se dá z desky snadno utrhnout. MISO zůstává na D17 mezi D10 a D9.</li><li>Návod (strany 4a a 4b) ukazuje nové zapojení. Kdo už má kartu na D18, přepájí drát na D19 a nahraje 9.6.</li></ul></li>
+      <li class="upd minor"><div class="row"><span class="ver">9.5</span><span class="badge">Malá aktualizace</span><span class="name">Paměťová karta na desce Plus</span><time>18. 12. 2026</time></div><ul><li>Program pro desku s 16 MB (XIAO ESP32S3 Plus, v kroku 2 <b>Deska 16 MB</b>) umí <b>paměťovou kartu</b> ve slotu displeje klávesnice. Stačí dva dráty navíc: MISO na malou plošku <b>mezi D10 a D9</b> a SD_CS na plošku <b>mezi D9 a D8</b> – v návodu jsou nové strany 4a a 4b s obrázkem desky zespodu a celým zapojením.</li><li>Uložených grafů se na kartu vejde až 999 a s Graphatorem i jejich plátno, takže po otevření kreslí dál, kde skončily. Grafy z paměti kalkulačky se na kartu poprvé samy zkopírují.</li><li>Snímky obrazovky jako PNG – nová klávesa <b>snímek</b> v Grafech na stránce Posun (nebo krátce tlačítko BOOT) – a obrázky plátna Graphatoru s průhledností (klávesa <b>obrázek</b> v Efektech). Příkaz <code>karta</code> ukáže volné místo.</li><li>Na desce s 8 MB karta není: program s AI by se nevešel a deska nemá volné piny. Klávesa snímek tam pošle snímek přes USB jako dřív.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">9.4</span><span class="badge">Malá aktualizace</span><span class="name">Sand, Color Drift a filtry</span><time>16. 12. 2026</time></div><ul><li>Z nové verze Graphatoru od hamtera dva nové efekty: <b>Sand</b> – barvy padají jako písek, dolů nebo nahoru, s nastavitelnou šancí pádu (na PC porovnaný se shaderem bod po bodu) – a <b>Color Drift</b>, ve kterém barvy pomalu náhodně ujíždějí.</li><li>Nové <b>filtry</b> Invert, Difference, Aberration a Scan: mění jen to, co je vidět, plátno zůstává. Každá křivka může mít efekt i filtr. Aberration má sílu 0 až 5, Scan periodu 0,1 až 3 s.</li><li>Na záložce Efekty přepne klávesa <b>víc</b> na Sand, Drift a filtry; v řadě pod nimi je vlevo nastavení efektu a vpravo filtru. Na klávese křivky je vedle čísla vidět její filtr.</li><li>Smazat plátno za běhu maže plynule – body mizí během deseti kroků, jako v Graphatoru.</li><li>Uložené grafy si pamatují i filtry a nastavení nových efektů (starší verze je otevřou bez nich).</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">9.3</span><span class="badge">Malá aktualizace</span><span class="name">Šance podržením</span><time>10. 12. 2026</time></div><ul><li>Šanci u LSD a Sort (− a +) a barvu u Fill (◀ ▶) jde na záložce Efekty měnit podržením – klávesa se opakuje a po 1 s zrychlí, takže z 40 na 1 % je to asi za 3 s. V 9.1 a 9.2 podržení nefungovalo (posílal se jen text klávesy).</li><li>Zrychlení po 1 s držení platí i pro ⌫, ◀ ▶ a krok času.</li></ul></li>
       <li class="upd minor"><div class="row"><span class="ver">9.2</span><span class="badge">Malá aktualizace</span><span class="name">Uložené grafy i s efekty</span><time>10. 12. 2026</time></div><ul><li>Uložený graf si pamatuje i efekty Graphatoru – efekt každé křivky, barvu u Fill, šance u LSD a Sort, složky RGB, směr řazení a blednutí, rychlost a obrysy.</li><li><code>otevři 1</code> graf otevře a Graphator rovnou pustí; <code>přidej 1</code> přidá křivky i s efekty. Obrázek plátna se neukládá (na jeden uložený graf je místo asi na 1,8 kB), kreslí se znovu od prázdného.</li><li>Graf bez efektů se ukládá stejně jako dřív a starší verze kalkulačky graf s efekty otevřou, jen bez efektů.</li></ul></li>
@@ -907,8 +908,8 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>55 dní</b><span>od první verze po 9.5</span></div>
-      <div class="stat"><b>48 verzí</b><span>9 velkých, 39 malých</span></div>
+      <div class="stat"><b>58 dní</b><span>od první verze po 9.6</span></div>
+      <div class="stat"><b>49 verzí</b><span>9 velkých, 40 malých</span></div>
       <div class="stat"><b>36 000</b><span>řádků C++ (bez vygenerovaných písem a ikon)</span></div>
       <div class="stat"><b>1,2 mil.</b><span>příkladů porovnaných s původní kalkulačkou</span></div>
     </div>
@@ -1151,7 +1152,7 @@
   </aside>
 
   <footer>
-    Caltucalor 9.5 · © 2026 wreze · původní Caltucalor v C# a Graphator: <b>hamter</b> · instalace přes <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>
+    Caltucalor 9.6 · © 2026 wreze · původní Caltucalor v C# a Graphator: <b>hamter</b> · instalace přes <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>
     (Apache 2.0) · písmo <a href="fonts/LICENSE-Inter.txt">Inter</a> (SIL OFL 1.1)
     · dotyková verze obsahuje i skrytou hru (shareware © id Software, engine <a href="https://github.com/ozkl/doomgeneric">doomgeneric</a>,
     GPL v2 – <a href="https://github.com/wreze11/caltucalor/tree/main/doom">zdrojový kód na GitHubu</a>,
@@ -1177,13 +1178,13 @@
     var btn = document.getElementById("installer");
     if (!doom || !ai || !btn || !b8 || !b16) return;
     var MB = 1048576;
-    var SIZE = { ai: 2601856, bezai: 1959728 };            // firmware.bin, firmware-bezai.bin (9.5)
+    var SIZE = { ai: 2601952, bezai: 1959824 };            // firmware.bin, firmware-bezai.bin (9.6)
     var DOOMBIN = 681728, WAD = 4196020, SYS = 15088 + 3072 + 8192; // zavaděč + oddíly + boot_app0
     // oddíly (velikosti z partitions_doom.csv a partitions_doom16.csv)
     var BOARDS = {
-      8: { dir: "firmware/9.5/dotyk/", name: "Seeed XIAO ESP32S3 · 8 MB flash", total: 8 * MB, calc: 0x280000,
+      8: { dir: "firmware/9.6/dotyk/", name: "Seeed XIAO ESP32S3 · 8 MB flash", total: 8 * MB, calc: 0x280000,
            doom: 0xE0000, wad: 0x401000, sav: 0x8F000, free: 0 },
-      16: { dir: "firmware/9.5/dotyk16/", name: "Seeed XIAO ESP32S3 Plus · 16 MB flash", total: 16 * MB, calc: 0x600000,
+      16: { dir: "firmware/9.6/dotyk16/", name: "Seeed XIAO ESP32S3 Plus · 16 MB flash", total: 16 * MB, calc: 0x600000,
             doom: 0x100000, wad: 0x401000, sav: 0x100000, free: 0x3EF000 }
     };
     var ALWAYS = (1 << 1) | (1 << 12) | (1 << 13) | (1 << 14);
@@ -1249,7 +1250,7 @@
       chosen.innerHTML = "<b>" + what + (withDoom ? " + skrytá hra" : "") + "</b> · deska " + (big ? 16 : 8) + " MB · " +
         (withDoom ? "asi dvě minuty" : "asi minuta") + " · uložené grafy zůstanou";
       // (jako name v manifestu)
-      set("ewt-name", "Caltucalor 9.5 – kalkulačka " + (withAi ? "s AI" : "bez AI") + (withDoom ? " + skrytá hra" : "") + (big ? " (16 MB)" : ""));
+      set("ewt-name", "Caltucalor 9.6 – kalkulačka " + (withAi ? "s AI" : "bez AI") + (withDoom ? " + skrytá hra" : "") + (big ? " (16 MB)" : ""));
       set("ewt-time", withDoom ? "asi dvě minuty (jsou v něm i data skryté hry)" : "asi minutu");
       document.getElementById("erase-doom").hidden = withDoom;
       cmd.textContent = "aplikace 0x" + mask().toString(16);
@@ -2225,7 +2226,8 @@
       ["9.2", "g", "Uložené efekty"],
       ["9.3", "g", "Držení šance", "podržení − a + u šance poslalo jen text klávesy, takže se nic nestalo"],
       ["9.4", "g", "Sand a filtry"],
-      ["9.5", "h", "Paměťová karta"]
+      ["9.5", "h", "Paměťová karta"],
+      ["9.6", "h", "Karta na D19"]
     ];
     // z Historie: verze -> {name, date, major, li}
     var info = {};
